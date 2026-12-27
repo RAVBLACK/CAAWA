@@ -1,6 +1,13 @@
-import type { ControllerId, ScenarioId, SimulationSnapshot } from '../types/simulation';
+import type { ControllerId, SimulationSnapshot } from '../types/simulation';
 import type { SimulationAdapter } from './simulationService';
 
+/**
+ * Future FastAPI REST / WebSocket adapter connecting to the real Python
+ * simulation engine (``simulation/engine.py`` + ``algorithms/caawa_optimizer.py``).
+ *
+ * NOT connected yet — included to preserve a clean swap-in boundary so no
+ * React components need to change when the FastAPI backend is added.
+ */
 export class FastApiSimulationAdapter implements SimulationAdapter {
   readonly isMock = false;
 
@@ -17,10 +24,10 @@ export class FastApiSimulationAdapter implements SimulationAdapter {
     return (await res.json()) as T;
   }
 
-  async initialize(controller: ControllerId, seed = 42, scenario: ScenarioId = 'drought'): Promise<SimulationSnapshot> {
+  async initialize(controller: ControllerId, seed = 42): Promise<SimulationSnapshot> {
     return this.request<SimulationSnapshot>('/api/simulation/init', {
       method: 'POST',
-      body: JSON.stringify({ controller, seed, scenario }),
+      body: JSON.stringify({ controller, seed }),
     });
   }
 
@@ -31,17 +38,10 @@ export class FastApiSimulationAdapter implements SimulationAdapter {
     });
   }
 
-  async irrigate(controller: ControllerId): Promise<SimulationSnapshot> {
-    return this.request<SimulationSnapshot>('/api/simulation/irrigate', {
-      method: 'POST',
-      body: JSON.stringify({ controller }),
-    });
-  }
-
-  async reset(controller: ControllerId, seed = 42, scenario: ScenarioId = 'drought'): Promise<SimulationSnapshot> {
+  async reset(controller: ControllerId, seed = 42): Promise<SimulationSnapshot> {
     return this.request<SimulationSnapshot>('/api/simulation/reset', {
       method: 'POST',
-      body: JSON.stringify({ controller, seed, scenario }),
+      body: JSON.stringify({ controller, seed }),
     });
   }
 

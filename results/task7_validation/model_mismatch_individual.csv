@@ -1,0 +1,351 @@
+profile,scenario_code,seed,mean_crop_stress
+baseline_caawa,A,100,0.0
+baseline_greedy_sensor,A,100,9.766666666666666e-05
+baseline_caawa,A,101,0.002189166666666667
+baseline_greedy_sensor,A,101,0.006406499999999999
+baseline_caawa,A,102,0.0
+baseline_greedy_sensor,A,102,0.0
+baseline_caawa,A,103,0.0
+baseline_greedy_sensor,A,103,0.0
+baseline_caawa,A,104,0.0
+baseline_greedy_sensor,A,104,0.0
+baseline_caawa,A,105,0.0
+baseline_greedy_sensor,A,105,0.0
+baseline_caawa,A,106,0.0
+baseline_greedy_sensor,A,106,0.0
+baseline_caawa,A,107,0.0
+baseline_greedy_sensor,A,107,0.0
+baseline_caawa,A,108,0.0012113333333333331
+baseline_greedy_sensor,A,108,0.0013800000000000002
+baseline_caawa,A,109,0.0
+baseline_greedy_sensor,A,109,0.0
+baseline_caawa,B,100,0.00016333333333333334
+baseline_greedy_sensor,B,100,0.0009993333333333334
+baseline_caawa,B,101,0.435017
+baseline_greedy_sensor,B,101,0.43109716666666664
+baseline_caawa,B,102,0.07571233333333334
+baseline_greedy_sensor,B,102,0.07808
+baseline_caawa,B,103,0.0
+baseline_greedy_sensor,B,103,0.00040616666666666666
+baseline_caawa,B,104,8.833333333333334e-06
+baseline_greedy_sensor,B,104,0.00021266666666666664
+baseline_caawa,B,105,0.020474
+baseline_greedy_sensor,B,105,0.021747166666666668
+baseline_caawa,B,106,0.0017668333333333334
+baseline_greedy_sensor,B,106,0.0021378333333333336
+baseline_caawa,B,107,0.000581
+baseline_greedy_sensor,B,107,0.00019500000000000002
+baseline_caawa,B,108,0.311713
+baseline_greedy_sensor,B,108,0.31925833333333337
+baseline_caawa,B,109,0.08613433333333334
+baseline_greedy_sensor,B,109,0.09563733333333334
+baseline_caawa,E,100,0.40631416666666664
+baseline_greedy_sensor,E,100,0.41720633333333335
+baseline_caawa,E,101,0.5011599999999999
+baseline_greedy_sensor,E,101,0.5107103333333334
+baseline_caawa,E,102,0.419248
+baseline_greedy_sensor,E,102,0.421109
+baseline_caawa,E,103,0.4945853333333333
+baseline_greedy_sensor,E,103,0.5024109999999999
+baseline_caawa,E,104,0.44513499999999995
+baseline_greedy_sensor,E,104,0.45331716666666666
+baseline_caawa,E,105,0.4784360000000001
+baseline_greedy_sensor,E,105,0.48636233333333334
+baseline_caawa,E,106,0.48361850000000006
+baseline_greedy_sensor,E,106,0.4948963333333333
+baseline_caawa,E,107,0.5066866666666666
+baseline_greedy_sensor,E,107,0.5077783333333333
+baseline_caawa,E,108,0.4618593333333334
+baseline_greedy_sensor,E,108,0.46431116666666666
+baseline_caawa,E,109,0.4784295
+baseline_greedy_sensor,E,109,0.4823505
+baseline_caawa,G,100,0.0004446666666666666
+baseline_greedy_sensor,G,100,0.0007031666666666666
+baseline_caawa,G,101,0.0070834999999999995
+baseline_greedy_sensor,G,101,0.019783500000000002
+baseline_caawa,G,102,0.0002643333333333333
+baseline_greedy_sensor,G,102,0.0050230000000000006
+baseline_caawa,G,103,0.0
+baseline_greedy_sensor,G,103,0.0
+baseline_caawa,G,104,0.0
+baseline_greedy_sensor,G,104,0.0
+baseline_caawa,G,105,0.0
+baseline_greedy_sensor,G,105,0.0
+baseline_caawa,G,106,0.0
+baseline_greedy_sensor,G,106,0.0
+baseline_caawa,G,107,0.0
+baseline_greedy_sensor,G,107,0.0
+baseline_caawa,G,108,0.004961999999999999
+baseline_greedy_sensor,G,108,0.011497833333333334
+baseline_caawa,G,109,0.0008155
+baseline_greedy_sensor,G,109,0.0040676666666666665
+baseline_caawa,H,100,0.0
+baseline_greedy_sensor,H,100,0.00035166666666666663
+baseline_caawa,H,101,0.004080166666666667
+baseline_greedy_sensor,H,101,0.01379583333333333
+baseline_caawa,H,102,3.7833333333333336e-05
+baseline_greedy_sensor,H,102,0.0013915
+baseline_caawa,H,103,0.0
+baseline_greedy_sensor,H,103,0.0
+baseline_caawa,H,104,0.0
+baseline_greedy_sensor,H,104,0.0
+baseline_caawa,H,105,0.0
+baseline_greedy_sensor,H,105,0.0
+baseline_caawa,H,106,0.0
+baseline_greedy_sensor,H,106,0.0
+baseline_caawa,H,107,0.0
+baseline_greedy_sensor,H,107,0.0
+baseline_caawa,H,108,0.0
+baseline_greedy_sensor,H,108,0.015838833333333333
+baseline_caawa,H,109,0.0010175000000000002
+baseline_greedy_sensor,H,109,0.003250166666666667
+none (perfect model),A,100,0.0
+none (perfect model),A,101,0.004226333333333333
+none (perfect model),A,102,0.0
+none (perfect model),A,103,0.0
+none (perfect model),A,104,0.0
+none (perfect model),A,105,0.0
+none (perfect model),A,106,0.0
+none (perfect model),A,107,0.0
+none (perfect model),A,108,0.0
+none (perfect model),A,109,0.0
+none (perfect model),B,100,0.00015966666666666665
+none (perfect model),B,101,0.3276511666666667
+none (perfect model),B,102,0.0827325
+none (perfect model),B,103,0.0
+none (perfect model),B,104,0.0
+none (perfect model),B,105,0.023316666666666663
+none (perfect model),B,106,0.003436
+none (perfect model),B,107,0.0
+none (perfect model),B,108,0.2417428333333333
+none (perfect model),B,109,0.11014800000000001
+none (perfect model),E,100,0.2632406666666667
+none (perfect model),E,101,0.31351666666666667
+none (perfect model),E,102,0.27628383333333334
+none (perfect model),E,103,0.32664449999999995
+none (perfect model),E,104,0.2932643333333333
+none (perfect model),E,105,0.3466781666666667
+none (perfect model),E,106,0.3365496666666667
+none (perfect model),E,107,0.3318548333333333
+none (perfect model),E,108,0.2920825
+none (perfect model),E,109,0.29654283333333337
+none (perfect model),G,100,0.0
+none (perfect model),G,101,0.004405666666666666
+none (perfect model),G,102,0.0
+none (perfect model),G,103,0.0
+none (perfect model),G,104,0.0
+none (perfect model),G,105,0.0
+none (perfect model),G,106,0.0
+none (perfect model),G,107,0.0
+none (perfect model),G,108,0.0006090000000000001
+none (perfect model),G,109,0.0005748333333333333
+none (perfect model),H,100,0.0
+none (perfect model),H,101,0.005146
+none (perfect model),H,102,0.0
+none (perfect model),H,103,0.0
+none (perfect model),H,104,0.0
+none (perfect model),H,105,0.0
+none (perfect model),H,106,0.0
+none (perfect model),H,107,0.0
+none (perfect model),H,108,0.0
+none (perfect model),H,109,0.0
+"mild (+10% ET, +20% drain, +5% cap)",A,100,0.0
+"mild (+10% ET, +20% drain, +5% cap)",A,101,0.0066145
+"mild (+10% ET, +20% drain, +5% cap)",A,102,0.0
+"mild (+10% ET, +20% drain, +5% cap)",A,103,0.0
+"mild (+10% ET, +20% drain, +5% cap)",A,104,0.0
+"mild (+10% ET, +20% drain, +5% cap)",A,105,0.0
+"mild (+10% ET, +20% drain, +5% cap)",A,106,0.0
+"mild (+10% ET, +20% drain, +5% cap)",A,107,0.0
+"mild (+10% ET, +20% drain, +5% cap)",A,108,0.000288
+"mild (+10% ET, +20% drain, +5% cap)",A,109,0.0
+"mild (+10% ET, +20% drain, +5% cap)",B,100,0.0005361666666666667
+"mild (+10% ET, +20% drain, +5% cap)",B,101,0.3284643333333333
+"mild (+10% ET, +20% drain, +5% cap)",B,102,0.09912966666666667
+"mild (+10% ET, +20% drain, +5% cap)",B,103,0.0
+"mild (+10% ET, +20% drain, +5% cap)",B,104,0.0
+"mild (+10% ET, +20% drain, +5% cap)",B,105,0.02886916666666666
+"mild (+10% ET, +20% drain, +5% cap)",B,106,0.005756833333333333
+"mild (+10% ET, +20% drain, +5% cap)",B,107,0.0
+"mild (+10% ET, +20% drain, +5% cap)",B,108,0.24154816666666667
+"mild (+10% ET, +20% drain, +5% cap)",B,109,0.13118716666666663
+"mild (+10% ET, +20% drain, +5% cap)",E,100,0.27617583333333334
+"mild (+10% ET, +20% drain, +5% cap)",E,101,0.30800183333333336
+"mild (+10% ET, +20% drain, +5% cap)",E,102,0.2727985
+"mild (+10% ET, +20% drain, +5% cap)",E,103,0.3209631666666667
+"mild (+10% ET, +20% drain, +5% cap)",E,104,0.2960361666666666
+"mild (+10% ET, +20% drain, +5% cap)",E,105,0.3399031666666667
+"mild (+10% ET, +20% drain, +5% cap)",E,106,0.3332646666666667
+"mild (+10% ET, +20% drain, +5% cap)",E,107,0.311837
+"mild (+10% ET, +20% drain, +5% cap)",E,108,0.2971218333333333
+"mild (+10% ET, +20% drain, +5% cap)",E,109,0.30338233333333336
+"mild (+10% ET, +20% drain, +5% cap)",G,100,0.0
+"mild (+10% ET, +20% drain, +5% cap)",G,101,0.006229833333333333
+"mild (+10% ET, +20% drain, +5% cap)",G,102,0.0
+"mild (+10% ET, +20% drain, +5% cap)",G,103,0.0
+"mild (+10% ET, +20% drain, +5% cap)",G,104,0.0
+"mild (+10% ET, +20% drain, +5% cap)",G,105,0.0
+"mild (+10% ET, +20% drain, +5% cap)",G,106,0.0
+"mild (+10% ET, +20% drain, +5% cap)",G,107,0.0
+"mild (+10% ET, +20% drain, +5% cap)",G,108,0.012829
+"mild (+10% ET, +20% drain, +5% cap)",G,109,0.000584
+"mild (+10% ET, +20% drain, +5% cap)",H,100,0.0
+"mild (+10% ET, +20% drain, +5% cap)",H,101,0.006429999999999999
+"mild (+10% ET, +20% drain, +5% cap)",H,102,0.0
+"mild (+10% ET, +20% drain, +5% cap)",H,103,0.0
+"mild (+10% ET, +20% drain, +5% cap)",H,104,0.0
+"mild (+10% ET, +20% drain, +5% cap)",H,105,0.0
+"mild (+10% ET, +20% drain, +5% cap)",H,106,0.0
+"mild (+10% ET, +20% drain, +5% cap)",H,107,0.0
+"mild (+10% ET, +20% drain, +5% cap)",H,108,0.001982666666666667
+"mild (+10% ET, +20% drain, +5% cap)",H,109,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",A,100,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",A,101,0.0015241666666666667
+"moderate (-20% ET, +50% drain, -15% cap)",A,102,0.0006436666666666666
+"moderate (-20% ET, +50% drain, -15% cap)",A,103,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",A,104,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",A,105,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",A,106,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",A,107,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",A,108,0.004738666666666666
+"moderate (-20% ET, +50% drain, -15% cap)",A,109,4.5e-06
+"moderate (-20% ET, +50% drain, -15% cap)",B,100,0.0011311666666666666
+"moderate (-20% ET, +50% drain, -15% cap)",B,101,0.3766406666666667
+"moderate (-20% ET, +50% drain, -15% cap)",B,102,0.0775345
+"moderate (-20% ET, +50% drain, -15% cap)",B,103,0.002911333333333333
+"moderate (-20% ET, +50% drain, -15% cap)",B,104,0.00017733333333333333
+"moderate (-20% ET, +50% drain, -15% cap)",B,105,0.024454999999999998
+"moderate (-20% ET, +50% drain, -15% cap)",B,106,0.005412333333333335
+"moderate (-20% ET, +50% drain, -15% cap)",B,107,0.0030406666666666663
+"moderate (-20% ET, +50% drain, -15% cap)",B,108,0.2784605
+"moderate (-20% ET, +50% drain, -15% cap)",B,109,0.0783535
+"moderate (-20% ET, +50% drain, -15% cap)",E,100,0.32544816666666665
+"moderate (-20% ET, +50% drain, -15% cap)",E,101,0.42612133333333335
+"moderate (-20% ET, +50% drain, -15% cap)",E,102,0.3483368333333334
+"moderate (-20% ET, +50% drain, -15% cap)",E,103,0.431254
+"moderate (-20% ET, +50% drain, -15% cap)",E,104,0.37686600000000003
+"moderate (-20% ET, +50% drain, -15% cap)",E,105,0.4197293333333334
+"moderate (-20% ET, +50% drain, -15% cap)",E,106,0.40553733333333336
+"moderate (-20% ET, +50% drain, -15% cap)",E,107,0.4208846666666667
+"moderate (-20% ET, +50% drain, -15% cap)",E,108,0.39271116666666667
+"moderate (-20% ET, +50% drain, -15% cap)",E,109,0.3975265
+"moderate (-20% ET, +50% drain, -15% cap)",G,100,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",G,101,0.004035166666666667
+"moderate (-20% ET, +50% drain, -15% cap)",G,102,0.0008185
+"moderate (-20% ET, +50% drain, -15% cap)",G,103,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",G,104,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",G,105,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",G,106,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",G,107,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",G,108,0.004867000000000001
+"moderate (-20% ET, +50% drain, -15% cap)",G,109,0.00039666666666666664
+"moderate (-20% ET, +50% drain, -15% cap)",H,100,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",H,101,0.0039046666666666665
+"moderate (-20% ET, +50% drain, -15% cap)",H,102,0.0009378333333333333
+"moderate (-20% ET, +50% drain, -15% cap)",H,103,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",H,104,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",H,105,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",H,106,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",H,107,0.0
+"moderate (-20% ET, +50% drain, -15% cap)",H,108,0.0025295
+"moderate (-20% ET, +50% drain, -15% cap)",H,109,7.033333333333334e-05
+"severe (+40% ET, 2x drain, -25% cap)",A,100,0.0
+"severe (+40% ET, 2x drain, -25% cap)",A,101,0.002650166666666667
+"severe (+40% ET, 2x drain, -25% cap)",A,102,0.0
+"severe (+40% ET, 2x drain, -25% cap)",A,103,0.0
+"severe (+40% ET, 2x drain, -25% cap)",A,104,0.0
+"severe (+40% ET, 2x drain, -25% cap)",A,105,0.0
+"severe (+40% ET, 2x drain, -25% cap)",A,106,0.0
+"severe (+40% ET, 2x drain, -25% cap)",A,107,0.0
+"severe (+40% ET, 2x drain, -25% cap)",A,108,0.0
+"severe (+40% ET, 2x drain, -25% cap)",A,109,0.0
+"severe (+40% ET, 2x drain, -25% cap)",B,100,0.0
+"severe (+40% ET, 2x drain, -25% cap)",B,101,0.3752298333333333
+"severe (+40% ET, 2x drain, -25% cap)",B,102,0.07078066666666666
+"severe (+40% ET, 2x drain, -25% cap)",B,103,0.0006255000000000001
+"severe (+40% ET, 2x drain, -25% cap)",B,104,0.0001415
+"severe (+40% ET, 2x drain, -25% cap)",B,105,0.014197333333333333
+"severe (+40% ET, 2x drain, -25% cap)",B,106,0.0037455
+"severe (+40% ET, 2x drain, -25% cap)",B,107,3.516666666666667e-05
+"severe (+40% ET, 2x drain, -25% cap)",B,108,0.2832225
+"severe (+40% ET, 2x drain, -25% cap)",B,109,0.09392833333333335
+"severe (+40% ET, 2x drain, -25% cap)",E,100,0.36910166666666666
+"severe (+40% ET, 2x drain, -25% cap)",E,101,0.4595733333333334
+"severe (+40% ET, 2x drain, -25% cap)",E,102,0.36547666666666667
+"severe (+40% ET, 2x drain, -25% cap)",E,103,0.45012166666666675
+"severe (+40% ET, 2x drain, -25% cap)",E,104,0.40125516666666666
+"severe (+40% ET, 2x drain, -25% cap)",E,105,0.44797733333333345
+"severe (+40% ET, 2x drain, -25% cap)",E,106,0.43041650000000004
+"severe (+40% ET, 2x drain, -25% cap)",E,107,0.45078016666666665
+"severe (+40% ET, 2x drain, -25% cap)",E,108,0.42487683333333337
+"severe (+40% ET, 2x drain, -25% cap)",E,109,0.4211761666666667
+"severe (+40% ET, 2x drain, -25% cap)",G,100,0.0
+"severe (+40% ET, 2x drain, -25% cap)",G,101,0.003231333333333334
+"severe (+40% ET, 2x drain, -25% cap)",G,102,0.0
+"severe (+40% ET, 2x drain, -25% cap)",G,103,0.0
+"severe (+40% ET, 2x drain, -25% cap)",G,104,0.0
+"severe (+40% ET, 2x drain, -25% cap)",G,105,0.0
+"severe (+40% ET, 2x drain, -25% cap)",G,106,0.0
+"severe (+40% ET, 2x drain, -25% cap)",G,107,0.0
+"severe (+40% ET, 2x drain, -25% cap)",G,108,0.0
+"severe (+40% ET, 2x drain, -25% cap)",G,109,0.0
+"severe (+40% ET, 2x drain, -25% cap)",H,100,0.0
+"severe (+40% ET, 2x drain, -25% cap)",H,101,0.0027709999999999996
+"severe (+40% ET, 2x drain, -25% cap)",H,102,0.0
+"severe (+40% ET, 2x drain, -25% cap)",H,103,0.0
+"severe (+40% ET, 2x drain, -25% cap)",H,104,0.0
+"severe (+40% ET, 2x drain, -25% cap)",H,105,0.0
+"severe (+40% ET, 2x drain, -25% cap)",H,106,0.0
+"severe (+40% ET, 2x drain, -25% cap)",H,107,0.0
+"severe (+40% ET, 2x drain, -25% cap)",H,108,0.0
+"severe (+40% ET, 2x drain, -25% cap)",H,109,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",A,100,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",A,101,0.0180085
+"severe_under (-35% ET, 0.3x drain, +25% cap)",A,102,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",A,103,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",A,104,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",A,105,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",A,106,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",A,107,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",A,108,0.007361999999999999
+"severe_under (-35% ET, 0.3x drain, +25% cap)",A,109,0.0006426666666666666
+"severe_under (-35% ET, 0.3x drain, +25% cap)",B,100,0.0020695
+"severe_under (-35% ET, 0.3x drain, +25% cap)",B,101,0.34725116666666667
+"severe_under (-35% ET, 0.3x drain, +25% cap)",B,102,0.1246035
+"severe_under (-35% ET, 0.3x drain, +25% cap)",B,103,0.0007181666666666666
+"severe_under (-35% ET, 0.3x drain, +25% cap)",B,104,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",B,105,0.04067133333333333
+"severe_under (-35% ET, 0.3x drain, +25% cap)",B,106,0.015852833333333333
+"severe_under (-35% ET, 0.3x drain, +25% cap)",B,107,6.816666666666668e-05
+"severe_under (-35% ET, 0.3x drain, +25% cap)",B,108,0.2488455
+"severe_under (-35% ET, 0.3x drain, +25% cap)",B,109,0.17291533333333334
+"severe_under (-35% ET, 0.3x drain, +25% cap)",E,100,0.28569866666666666
+"severe_under (-35% ET, 0.3x drain, +25% cap)",E,101,0.3064175
+"severe_under (-35% ET, 0.3x drain, +25% cap)",E,102,0.28339699999999995
+"severe_under (-35% ET, 0.3x drain, +25% cap)",E,103,0.324793
+"severe_under (-35% ET, 0.3x drain, +25% cap)",E,104,0.29201599999999994
+"severe_under (-35% ET, 0.3x drain, +25% cap)",E,105,0.3360298333333333
+"severe_under (-35% ET, 0.3x drain, +25% cap)",E,106,0.33941316666666665
+"severe_under (-35% ET, 0.3x drain, +25% cap)",E,107,0.31309950000000003
+"severe_under (-35% ET, 0.3x drain, +25% cap)",E,108,0.28996266666666665
+"severe_under (-35% ET, 0.3x drain, +25% cap)",E,109,0.2934395
+"severe_under (-35% ET, 0.3x drain, +25% cap)",G,100,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",G,101,0.015979666666666666
+"severe_under (-35% ET, 0.3x drain, +25% cap)",G,102,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",G,103,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",G,104,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",G,105,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",G,106,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",G,107,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",G,108,0.028844166666666667
+"severe_under (-35% ET, 0.3x drain, +25% cap)",G,109,0.0016183333333333334
+"severe_under (-35% ET, 0.3x drain, +25% cap)",H,100,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",H,101,0.014645833333333332
+"severe_under (-35% ET, 0.3x drain, +25% cap)",H,102,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",H,103,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",H,104,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",H,105,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",H,106,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",H,107,0.0
+"severe_under (-35% ET, 0.3x drain, +25% cap)",H,108,0.011819999999999999
+"severe_under (-35% ET, 0.3x drain, +25% cap)",H,109,0.0008073333333333332

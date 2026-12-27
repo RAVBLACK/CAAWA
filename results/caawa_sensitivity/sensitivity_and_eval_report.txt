@@ -1,0 +1,38 @@
+CAAWA Sensitivity Analysis & Independent Evaluation Report (Task 5)
+===================================================================
+Development seeds (sensitivity): 42-46 on scenarios A, B, E, G, H
+Held-out independent seeds:      100-109 on all 9 scenarios (A-I)
+
+Independent Evaluation Overall Metrics (sorted by mean crop stress):
+      strategy  mean_crop_stress  stress_std  jains_fairness_index  demand_fulfillment_pct
+    caawa_full            0.0630      0.1551                0.9789                 74.3358
+caawa_est_only            0.0632      0.1560                0.9846                 74.3358
+ greedy_sensor            0.0649      0.1567                0.9721                 74.3358
+  caawa_no_est            0.0653      0.1547                0.9679                 74.3358
+
+Sensitivity Summary (mean across dev seeds & scenarios A/B/E/G/H):
+          parameter  value  mean_crop_stress  demand_fulfillment_pct  jains_fairness_index
+          w_deficit   0.00            0.1297                 68.6687                0.9825
+          w_deficit   0.14            0.1320                 68.6687                0.9819
+          w_deficit   0.28            0.1336                 68.6687                0.9808
+          w_deficit   0.50            0.1345                 68.6687                0.9780
+         w_fairness   0.00            0.1305                 68.6687                0.9615
+         w_fairness   0.06            0.1322                 68.6687                0.9737
+         w_fairness   0.12            0.1336                 68.6687                0.9808
+         w_fairness   0.24            0.1346                 68.6687                0.9872
+ w_predicted_stress   0.00            0.1422                 68.6687                0.9839
+ w_predicted_stress   0.12            0.1347                 68.6687                0.9823
+ w_predicted_stress   0.25            0.1336                 68.6687                0.9808
+ w_predicted_stress   0.50            0.1330                 68.6687                0.9795
+        w_rain_risk   0.00            0.1335                 68.6687                0.9806
+        w_rain_risk   0.04            0.1336                 68.6687                0.9807
+        w_rain_risk   0.08            0.1336                 68.6687                0.9808
+        w_rain_risk   0.16            0.1334                 68.6687                0.9808
+w_stage_sensitivity   0.00            0.1338                 68.6687                0.9808
+w_stage_sensitivity   0.08            0.1335                 68.6687                0.9812
+w_stage_sensitivity   0.15            0.1336                 68.6687                0.9808
+w_stage_sensitivity   0.30            0.1330                 68.6687                0.9787
+      w_uncertainty   0.00            0.1344                 68.6687                0.9813
+      w_uncertainty   0.06            0.1340                 68.6687                0.9816
+      w_uncertainty   0.12            0.1336                 68.6687                0.9808
+      w_uncertainty   0.24            0.1317                 68.6687                0.9741

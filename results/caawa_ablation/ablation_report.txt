@@ -1,0 +1,25 @@
+CAAWA Ablation & State Estimation Summary (Task 5 Phase 4)
+==========================================================
+Scenarios: 9 (A-I) | Seeds: 42-46 (5 seeds) | Total runs: 360
+
+Overall Variant Comparison (sorted by mean crop stress):
+             variant  mean_crop_stress  cumulative_crop_stress  unmet_demand_liters  total_water_supplied_liters  jains_fairness_index  mean_estimation_mae_mm
+         no_fairness            0.0758                 45.4735           55051.9769                   141253.308                0.9644                  3.0910
+        no_rain_risk            0.0774                 46.4620           55051.9769                   141253.308                0.9832                  3.0920
+          full_caawa            0.0775                 46.5170           55051.9769                   141253.308                0.9832                  3.0921
+      estimator_only            0.0776                 46.5767           55051.9769                   141253.308                0.9843                  3.1027
+no_stage_sensitivity            0.0777                 46.6277           55051.9769                   141253.308                0.9832                  3.0923
+      no_uncertainty            0.0778                 46.6613           55051.9769                   141253.308                0.9846                  3.1014
+     no_temporal_est            0.0814                 48.8654           55051.9769                   141253.308                0.9752                 11.3243
+ no_predicted_stress            0.0849                 50.9327           55051.9769                   141253.308                0.9856                  3.0948
+
+Scenario H (25% Sensor Dropout) State Estimation & Recovery:
+             variant  mean_crop_stress  mean_estimation_mae_mm  dropout_mae_mm  recovery_mae_mm
+         no_fairness            0.0085                  5.5310          6.7617           5.3496
+        no_rain_risk            0.0094                  5.5327          6.7715           5.3423
+          full_caawa            0.0094                  5.5330          6.7717           5.3434
+no_stage_sensitivity            0.0104                  5.5383          6.7849           5.3573
+ no_predicted_stress            0.0189                  5.5383          6.7845           5.3461
+      no_uncertainty            0.0082                  5.5464          6.7871           5.3708
+      estimator_only            0.0080                  5.5525          6.8080           5.3781
+     no_temporal_est            0.0185                 20.1650         30.6406          17.0564

@@ -1,0 +1,83 @@
+Multi-Scenario Robustness Evaluation Report (Task 4)
+====================================================
+Scenarios: 9 (A-I) | Seeds per scenario: 10 (42-51) | Duration: 30 days
+Strategies: default, fixed_schedule, greedy (oracle moisture), greedy_sensor (noisy sensor), caawa
+Yield & Water Productivity: unavailable (no validated yield model in simulation).
+
+Information Asymmetry Note:
+- Standard `greedy` reads ground-truth `plot.soil_moisture_mm` (oracle).
+- `greedy_sensor` and `caawa` both receive identical noisy/missing `sensor_reading_mm`.
+- Rainfall forecast errors and confidence are genuinely generated and passed ONLY to `caawa`.
+
+Per-Scenario Mean Crop Stress (mean ± std across 10 seeds) & Fairness:
+
+[A] Normal conditions
+  default         | stress=0.0175±0.0235 | fulfill=80.28% | fairness=0.9999 | wheat=0.0165 maize=0.0185 | sandy=0.0350 loamy=0.0001
+  fixed_schedule  | stress=0.1386±0.1479 | fulfill=48.95% | fairness=0.9907 | wheat=0.1294 maize=0.1478 | sandy=0.2299 loamy=0.0473
+  greedy          | stress=0.0040±0.0091 | fulfill=80.28% | fairness=0.9787 | wheat=0.0010 maize=0.0071 | sandy=0.0047 loamy=0.0033
+  greedy_sensor   | stress=0.0050±0.0112 | fulfill=80.28% | fairness=0.9845 | wheat=0.0017 maize=0.0083 | sandy=0.0073 loamy=0.0027
+  caawa           | stress=0.0073±0.0129 | fulfill=80.28% | fairness=0.9808 | wheat=0.0049 maize=0.0098 | sandy=0.0093 loamy=0.0054
+
+[B] Severe water shortage
+  default         | stress=0.1633±0.1702 | fulfill=45.81% | fairness=0.9998 | wheat=0.1619 maize=0.1647 | sandy=0.2579 loamy=0.0687
+  fixed_schedule  | stress=0.1939±0.1862 | fulfill=39.98% | fairness=0.9940 | wheat=0.1885 maize=0.1993 | sandy=0.2909 loamy=0.0968
+  greedy          | stress=0.1554±0.1884 | fulfill=45.81% | fairness=0.9248 | wheat=0.1390 maize=0.1719 | sandy=0.1512 loamy=0.1597
+  greedy_sensor   | stress=0.1564±0.1865 | fulfill=45.81% | fairness=0.9343 | wheat=0.1399 maize=0.1729 | sandy=0.1643 loamy=0.1485
+  caawa           | stress=0.1622±0.1813 | fulfill=45.81% | fairness=0.9142 | wheat=0.1566 maize=0.1678 | sandy=0.1868 loamy=0.1376
+
+[C] Moderate water shortage
+  default         | stress=0.0341±0.0444 | fulfill=71.57% | fairness=0.9999 | wheat=0.0321 maize=0.0360 | sandy=0.0673 loamy=0.0008
+  fixed_schedule  | stress=0.1334±0.1434 | fulfill=49.54% | fairness=0.9913 | wheat=0.1230 maize=0.1439 | sandy=0.2235 loamy=0.0434
+  greedy          | stress=0.0126±0.0236 | fulfill=71.57% | fairness=0.9687 | wheat=0.0060 maize=0.0193 | sandy=0.0137 loamy=0.0115
+  greedy_sensor   | stress=0.0149±0.0258 | fulfill=71.57% | fairness=0.9773 | wheat=0.0076 maize=0.0223 | sandy=0.0192 loamy=0.0107
+  caawa           | stress=0.0189±0.0313 | fulfill=71.57% | fairness=0.9636 | wheat=0.0137 maize=0.0241 | sandy=0.0204 loamy=0.0174
+
+[D] High rainfall
+  default         | stress=0.0000±0.0000 | fulfill=83.37% | fairness=0.9991 | wheat=0.0000 maize=0.0000 | sandy=0.0000 loamy=0.0000
+  fixed_schedule  | stress=0.0000±0.0000 | fulfill=48.33% | fairness=0.9729 | wheat=0.0000 maize=0.0000 | sandy=0.0000 loamy=0.0000
+  greedy          | stress=0.0000±0.0000 | fulfill=83.37% | fairness=0.9483 | wheat=0.0000 maize=0.0000 | sandy=0.0000 loamy=0.0000
+  greedy_sensor   | stress=0.0000±0.0000 | fulfill=83.37% | fairness=0.9583 | wheat=0.0000 maize=0.0000 | sandy=0.0000 loamy=0.0000
+  caawa           | stress=0.0000±0.0000 | fulfill=83.37% | fairness=0.9625 | wheat=0.0000 maize=0.0000 | sandy=0.0000 loamy=0.0000
+
+[E] Low rainfall & high demand
+  default         | stress=0.4772±0.0757 | fulfill=58.59% | fairness=1.0000 | wheat=0.4819 maize=0.4725 | sandy=0.5655 loamy=0.3889
+  fixed_schedule  | stress=0.5901±0.0331 | fulfill=44.41% | fairness=0.9962 | wheat=0.5884 maize=0.5918 | sandy=0.6807 loamy=0.4995
+  greedy          | stress=0.4745±0.0789 | fulfill=58.59% | fairness=0.9578 | wheat=0.4582 maize=0.4908 | sandy=0.4762 loamy=0.4727
+  greedy_sensor   | stress=0.4770±0.0794 | fulfill=58.59% | fairness=0.9616 | wheat=0.4640 maize=0.4901 | sandy=0.4873 loamy=0.4667
+  caawa           | stress=0.4742±0.0754 | fulfill=58.59% | fairness=0.9818 | wheat=0.4753 maize=0.4730 | sandy=0.5020 loamy=0.4464
+
+[F] High sensor reliability
+  default         | stress=0.0175±0.0235 | fulfill=80.28% | fairness=0.9999 | wheat=0.0165 maize=0.0185 | sandy=0.0350 loamy=0.0001
+  fixed_schedule  | stress=0.1386±0.1479 | fulfill=48.95% | fairness=0.9907 | wheat=0.1294 maize=0.1478 | sandy=0.2299 loamy=0.0473
+  greedy          | stress=0.0040±0.0091 | fulfill=80.28% | fairness=0.9787 | wheat=0.0010 maize=0.0071 | sandy=0.0047 loamy=0.0033
+  greedy_sensor   | stress=0.0038±0.0091 | fulfill=80.28% | fairness=0.9788 | wheat=0.0010 maize=0.0067 | sandy=0.0049 loamy=0.0028
+  caawa           | stress=0.0034±0.0080 | fulfill=80.28% | fairness=0.9904 | wheat=0.0024 maize=0.0043 | sandy=0.0040 loamy=0.0028
+
+[G] Low sensor reliability
+  default         | stress=0.0175±0.0235 | fulfill=80.28% | fairness=0.9999 | wheat=0.0165 maize=0.0185 | sandy=0.0350 loamy=0.0001
+  fixed_schedule  | stress=0.1386±0.1479 | fulfill=48.95% | fairness=0.9907 | wheat=0.1294 maize=0.1478 | sandy=0.2299 loamy=0.0473
+  greedy          | stress=0.0040±0.0091 | fulfill=80.28% | fairness=0.9787 | wheat=0.0010 maize=0.0071 | sandy=0.0047 loamy=0.0033
+  greedy_sensor   | stress=0.0143±0.0214 | fulfill=80.28% | fairness=0.9921 | wheat=0.0115 maize=0.0172 | sandy=0.0271 loamy=0.0016
+  caawa           | stress=0.0127±0.0185 | fulfill=80.28% | fairness=0.9869 | wheat=0.0109 maize=0.0145 | sandy=0.0224 loamy=0.0030
+
+[H] Frequent sensor failures
+  default         | stress=0.0175±0.0235 | fulfill=80.28% | fairness=0.9999 | wheat=0.0165 maize=0.0185 | sandy=0.0350 loamy=0.0001
+  fixed_schedule  | stress=0.1386±0.1479 | fulfill=48.95% | fairness=0.9907 | wheat=0.1294 maize=0.1478 | sandy=0.2299 loamy=0.0473
+  greedy          | stress=0.0040±0.0091 | fulfill=80.28% | fairness=0.9787 | wheat=0.0010 maize=0.0071 | sandy=0.0047 loamy=0.0033
+  greedy_sensor   | stress=0.0114±0.0158 | fulfill=80.28% | fairness=0.9914 | wheat=0.0095 maize=0.0133 | sandy=0.0201 loamy=0.0027
+  caawa           | stress=0.0141±0.0197 | fulfill=80.28% | fairness=0.9849 | wheat=0.0117 maize=0.0165 | sandy=0.0244 loamy=0.0037
+
+[I] Unreliable rainfall forecasts
+  default         | stress=0.0013±0.0042 | fulfill=81.02% | fairness=0.9998 | wheat=0.0012 maize=0.0014 | sandy=0.0026 loamy=0.0000
+  fixed_schedule  | stress=0.0205±0.0564 | fulfill=48.75% | fairness=0.9897 | wheat=0.0182 maize=0.0227 | sandy=0.0338 loamy=0.0071
+  greedy          | stress=0.0005±0.0016 | fulfill=81.02% | fairness=0.9596 | wheat=0.0000 maize=0.0010 | sandy=0.0007 loamy=0.0003
+  greedy_sensor   | stress=0.0006±0.0019 | fulfill=81.02% | fairness=0.9693 | wheat=0.0003 maize=0.0009 | sandy=0.0010 loamy=0.0003
+  caawa           | stress=0.0013±0.0040 | fulfill=81.02% | fairness=0.9770 | wheat=0.0007 maize=0.0019 | sandy=0.0014 loamy=0.0012
+
+Direct Comparisons (Lower Mean Crop Stress):
+- CAAWA beats oracle Greedy in:        E (Low rainfall & high demand), F (High sensor reliability)
+- CAAWA beats sensor-based Greedy in:  E (Low rainfall & high demand), F (High sensor reliability), G (Low sensor reliability)
+
+Limitations:
+- Synthetic bucket water-balance model; results do not claim real-world optimality.
+- CAAWA weights were NOT tuned during this evaluation.

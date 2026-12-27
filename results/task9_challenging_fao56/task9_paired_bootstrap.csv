@@ -1,0 +1,8 @@
+comparison,mean_diff,ci95_low,ci95_high,sig_better,sig_worse,win_pct,loss_pct,tie_pct
+caawa_optimizer - scheduled,-0.04767,-0.04962,-0.04566,True,False,99.56,0.44,0.0
+caawa_optimizer - mad_threshold,-0.07546,-0.07844,-0.07254,True,False,100.0,0.0,0.0
+caawa_optimizer - simple_pwb,-0.00674,-0.00749,-0.00601,True,False,83.11,14.67,2.22
+caawa_optimizer - improved_pwb,-0.00716,-0.00803,-0.00634,True,False,84.22,13.56,2.22
+caawa_optimizer - greedy_sensor,-0.00884,-0.00955,-0.00817,True,False,95.11,3.11,1.78
+caawa_optimizer - caawa,-0.00966,-0.01029,-0.00903,True,False,98.22,1.11,0.67
+caawa_optimizer - caawa_opt_balanced,-0.00159,-0.00181,-0.00137,True,False,76.67,20.44,2.89

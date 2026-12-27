@@ -1,0 +1,23 @@
+External FAO-56 Benchmark Evaluation Report (Task 8)
+====================================================
+Scenarios: 6 (B1-B6) | Independent seeds: 300-319 (20 seeds, n=120 paired runs)
+Physical engine: FAO-56 root-zone depletion (Allen et al., 1998) + Hargreaves-Samani ET0.
+Yield & Water Productivity: unavailable (no field-calibrated yield dataset included).
+
+Overall Controller Summary (sorted by mean stress = 1 - Ks):
+        controller  mean_stress  cumulative_stress  max_plot_stress  mean_depletion_frac  water_applied_liters  unmet_demand_liters  jains_fairness  severe_stress_plots  max_consec_stress_days  ms_per_step
+     predictive_wb       0.0002             0.1122           0.0101               0.0882           137853.3812           29913.7711          0.9819                  0.0                  0.0000       0.0307
+caawa_opt_balanced       0.0003             0.1573           0.0127               0.0895           137853.3812           29913.7711          0.9868                  0.0                  0.0000       7.7484
+     greedy_sensor       0.0003             0.1789           0.0164               0.0908           137853.3812           29913.7711          0.9885                  0.0                  0.0000       0.1322
+   caawa_optimizer       0.0003             0.2062           0.0148               0.0890           137853.3812           29913.7711          0.9840                  0.0                  0.0000      11.1747
+             caawa       0.0005             0.2808           0.0217               0.0912           137853.3812           29913.7711          0.9864                  0.0                  0.0000       0.4524
+         scheduled       0.0081             4.8672           0.0882               0.1749            81602.2737           86164.8785          0.9864                  0.0                  0.0250       0.0112
+     mad_threshold       0.0199            11.9657           0.1695               0.2746            20092.0970          147675.0552          0.7628                  0.0                  0.0583       0.0093
+
+Paired Bootstrap Differences vs. Established Controllers (negative = CAAWA-Optimizer better):
+                     comparison  mean_diff  ci95_low  ci95_high  sig_better  win_pct
+caawa_optimizer - mad_threshold   -0.01960  -0.02552   -0.01429        True    50.83
+caawa_optimizer - predictive_wb    0.00016   0.00006    0.00027       False     0.83
+    caawa_optimizer - scheduled   -0.00777  -0.01105   -0.00484        True    30.00
+caawa_optimizer - greedy_sensor    0.00005  -0.00000    0.00011       False     4.17
+        caawa_optimizer - caawa   -0.00012  -0.00021   -0.00005        True    12.50

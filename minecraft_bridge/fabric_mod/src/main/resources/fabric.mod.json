@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "smart_irrigation_bridge",
+  "version": "${version}",
+  "name": "Smart Irrigation Bridge (4-Plot Prototype)",
+  "description": "Localhost JSON visualization bridge for CAAWA-Optimizer research.",
+  "authors": ["Smart Irrigation Research Team"],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "org.smartirrigation.bridge.SmartIrrigationBridgeMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.6"
+  }
+}

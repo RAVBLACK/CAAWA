@@ -1,0 +1,15 @@
+CAAWA-Optimizer Comparison Report (Task 6)
+==========================================
+Held-out independent seeds: 100-109 (10 seeds) | 9 scenarios (A-I) | 30 days
+
+Overall Held-Out Summary (sorted by mean crop stress):
+       strategy  mean_crop_stress  cumulative_crop_stress  max_plot_stress  unmet_demand_liters  demand_fulfillment_pct  jains_fairness_index  estimator_mae_mm  estimator_rmse_mm  ms_per_step
+caawa_optimizer            0.0438                 26.2773           0.1880           54230.7773                 74.3358                0.9602            3.1127             4.2769      12.5649
+          caawa            0.0630                 37.8249           0.1971           54230.7773                 74.3358                0.9789            3.1185             4.2771       0.3955
+         greedy            0.0633                 37.9758           0.1751           54230.7773                 74.3358                0.9613               NaN                NaN       0.0495
+  greedy_sensor            0.0649                 38.9261           0.2405           54230.7773                 74.3358                0.9721               NaN                NaN       0.0505
+        default            0.0694                 41.6360           0.2458           54230.7773                 74.3358                0.9999               NaN                NaN       0.0098
+ fixed_schedule            0.1380                 82.8148           0.5590          106700.4521                 47.5065                0.9865               NaN                NaN       0.0464
+
+CAAWA-Optimizer beats CAAWA in:         B (Severe water shortage), E (Low rainfall & high demand), G (Low sensor reliability), H (Frequent sensor failures), I (Unreliable rainfall forecasts)
+CAAWA-Optimizer beats greedy_sensor in: A (Normal conditions), B (Severe water shortage), C (Moderate water shortage), E (Low rainfall & high demand), F (High sensor reliability), G (Low sensor reliability), H (Frequent sensor failures)

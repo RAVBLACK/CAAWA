@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Gradle / Fabric mod build artifacts
+minecraft_bridge/fabric_mod/.gradle/
+minecraft_bridge/fabric_mod/build/
+minecraft_bridge/fabric_mod/run/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

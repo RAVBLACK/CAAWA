@@ -1,0 +1,4 @@
+strategy,n_runs,mean_stress,std_stress,median_stress,mean_max_plot_stress,mean_fairness,mean_severe_plots,mean_sandy_severe_plots,mean_max_consec_days
+caawa_optimizer,900,0.04862,0.10689,0.0,0.2381,0.9489,1.889,0.599,2.731
+caawa,900,0.06706,0.15463,0.0,0.2282,0.9759,2.788,1.449,2.338
+greedy_sensor,900,0.06928,0.15629,0.0,0.2728,0.9695,2.848,1.466,2.724

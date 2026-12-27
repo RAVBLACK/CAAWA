@@ -1,0 +1,52 @@
+Baseline Irrigation Strategy Comparison Summary
+===============================================
+Duration: 30 days | Random seed: 42 | Plots: 20 (balanced wheat/maize, sandy/loamy)
+Conditions: Identical initial farm state, weather sequence, and daily reservoir supply.
+
+Aggregate Metrics:
+- default:
+    Total water supplied:    175749.20 L
+    Total irrigation req.:   224463.10 L
+    Unmet water demand:      48713.90 L (78.30% fulfilled)
+    Reservoir usage:         61.59% of 285366.10 L
+    Mean crop stress:        0.0465
+    Cumulative crop stress:  27.93 (sum over all plots and days)
+    Stress by crop:          wheat=0.0474, maize=0.0457
+    Stress by soil:          sandy=0.0931, loamy=0.0000
+    Yield / water prod.:     unavailable (no validated yield model)
+- fixed_schedule:
+    Total water supplied:    109994.68 L
+    Total irrigation req.:   224463.10 L
+    Unmet water demand:      114468.42 L (49.00% fulfilled)
+    Reservoir usage:         38.55% of 285366.10 L
+    Mean crop stress:        0.3953
+    Cumulative crop stress:  237.20 (sum over all plots and days)
+    Stress by crop:          wheat=0.3969, maize=0.3937
+    Stress by soil:          sandy=0.5714, loamy=0.2193
+    Yield / water prod.:     unavailable (no validated yield model)
+- greedy:
+    Total water supplied:    175749.20 L
+    Total irrigation req.:   224463.10 L
+    Unmet water demand:      48713.90 L (78.30% fulfilled)
+    Reservoir usage:         61.59% of 285366.10 L
+    Mean crop stress:        0.0195
+    Cumulative crop stress:  11.72 (sum over all plots and days)
+    Stress by crop:          wheat=0.0068, maize=0.0322
+    Stress by soil:          sandy=0.0251, loamy=0.0140
+    Yield / water prod.:     unavailable (no validated yield model)
+- caawa:
+    Total water supplied:    175749.20 L
+    Total irrigation req.:   224463.10 L
+    Unmet water demand:      48713.90 L (78.30% fulfilled)
+    Reservoir usage:         61.59% of 285366.10 L
+    Mean crop stress:        0.0270
+    Cumulative crop stress:  16.19 (sum over all plots and days)
+    Stress by crop:          wheat=0.0236, maize=0.0304
+    Stress by soil:          sandy=0.0320, loamy=0.0220
+    Yield / water prod.:     unavailable (no validated yield model)
+
+Notes & Limitations:
+- No yield or water productivity values are estimated because the current simulation
+  does not contain a scientifically validated crop yield response model.
+- Results reflect simplified bucket water-balance dynamics and a single synthetic
+  weather/shortage scenario; do not generalize superiority without broader evaluation.

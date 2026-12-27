@@ -1,0 +1,20 @@
+Task 12: PPO Neural Network Controller Evaluation Report
+========================================================
+Model: models\ppo_irrigation\best_model\best_model.zip | Held-out test seeds: 3000-3019 (20 seeds x 9 scenarios)
+
+Overall Metrics (sorted by mean crop stress):
+        controller  mean_stress  cumulative_stress  max_plot_stress  water_supplied_liters  unmet_demand_liters  jains_fairness  severe_stress_plots
+   caawa_optimizer       0.0485            29.0997           0.2160            140234.1369           53991.6623          0.9511               1.9611
+caawa_opt_balanced       0.0524            31.4246           0.2123            140234.1369           53991.6623          0.9635               2.1278
+             caawa       0.0675            40.4909           0.2207            140234.1369           53991.6623          0.9750               3.0278
+     greedy_sensor       0.0696            41.7770           0.2617            140234.1369           53991.6623          0.9679               3.1167
+         ppo_agent       0.0759            45.5542           0.3800            126319.8534           67905.9458          0.9416               3.6167
+         scheduled       0.1424            85.4387           0.5725             91262.4263          102963.3729          0.9770               6.8833
+
+Paired Bootstrap Differences (ppo_agent - baseline; negative = PPO lower stress):
+                    comparison  mean_diff  ci95_low  ci95_high  sig_better  win_pct
+         ppo_agent - scheduled   -0.06647  -0.07925   -0.05461        True    79.44
+     ppo_agent - greedy_sensor    0.00630   0.00223    0.01070       False    19.44
+             ppo_agent - caawa    0.00844   0.00425    0.01309       False    15.00
+   ppo_agent - caawa_optimizer    0.02742   0.02031    0.03431       False     1.11
+ppo_agent - caawa_opt_balanced    0.02355   0.01771    0.02944       False     1.11

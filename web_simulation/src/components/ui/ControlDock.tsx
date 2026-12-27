@@ -103,6 +103,17 @@ export function ControlDock() {
       {/* Camera presets & controls hint */}
       <div className="hud-panel pointer-events-auto flex items-center gap-1.5 rounded-xl p-2">
         <button
+          onClick={() => setCameraMode('third_person')}
+          className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium border ${
+            cameraMode === 'third_person'
+              ? 'border-sky-400/40 bg-sky-500/20 text-sky-200'
+              : 'border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-700'
+          }`}
+        >
+          <Compass className="h-3.5 w-3.5" />
+          3rd Person
+        </button>
+        <button
           onClick={() => setCameraMode('free')}
           className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium border ${
             cameraMode === 'free'
@@ -110,7 +121,6 @@ export function ControlDock() {
               : 'border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-700'
           }`}
         >
-          <Compass className="h-3.5 w-3.5" />
           Free
         </button>
         <button
@@ -128,10 +138,10 @@ export function ControlDock() {
           onClick={triggerCameraReset}
           className="rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1.5 text-xs text-slate-300 hover:bg-slate-700"
         >
-          Reset Cam
+          Reset
         </button>
         <span className="hidden px-2 text-[10px] text-slate-400 xl:inline">
-          WASD move · Drag orbit · Scroll zoom · Click plot
+          WASD move · Space jump · Shift sprint · Drag look · Scroll zoom
         </span>
       </div>
     </div>

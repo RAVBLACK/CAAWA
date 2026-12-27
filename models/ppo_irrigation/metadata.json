@@ -1,0 +1,78 @@
+{
+  "model_path": "models\\ppo_irrigation\\ppo_irrigation_final.zip",
+  "best_model_path": "models\\ppo_irrigation\\best_model\\best_model.zip",
+  "device_used": "cuda:0",
+  "gpu_info": {
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device_count": 1,
+    "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "total_vram_mb": 8187.5,
+    "free_vram_mb": 7106.0,
+    "allocated_vram_mb": 0.0
+  },
+  "timesteps": 30000,
+  "elapsed_seconds": 202.51,
+  "seed": 42,
+  "hyperparameters": {
+    "learning_rate": 0.0003,
+    "n_steps": 1024,
+    "batch_size": 128,
+    "net_arch": [
+      256,
+      256
+    ],
+    "gamma": 0.98,
+    "ent_coef": 0.005
+  },
+  "reward_config": {
+    "w_mean_stress": 2.0,
+    "w_max_stress": 0.6,
+    "w_stage_vuln": 0.5,
+    "w_severe": 0.45,
+    "w_waste": 0.25,
+    "w_unmet": 0.2,
+    "w_fairness": 0.3,
+    "fairness_baseline": 0.85,
+    "severe_threshold": 0.6
+  },
+  "observation_dim": 224,
+  "action_dim": 20,
+  "bc_pretrain": {
+    "num_samples": 900,
+    "epochs": 20,
+    "initial_mse": 0.321694,
+    "final_mse": 0.050856,
+    "loss_curve": [
+      0.321694,
+      0.163779,
+      0.140038,
+      0.128335,
+      0.116778,
+      0.124813,
+      0.102037,
+      0.090047,
+      0.076266,
+      0.07136,
+      0.063138,
+      0.058015,
+      0.056926,
+      0.058661,
+      0.058474,
+      0.05359,
+      0.050735,
+      0.049829,
+      0.053095,
+      0.050856
+    ],
+    "device_used": "cuda:0"
+  },
+  "train_seed_range": [
+    1000,
+    1199
+  ],
+  "val_seed_range": [
+    2000,
+    2019
+  ]
+}

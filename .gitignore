@@ -17,6 +17,11 @@ minecraft_bridge/fabric_mod/run/
 web_simulation/node_modules/
 web_simulation/dist/
 
+# RL checkpoints & TensorBoard event logs (keep final/best metadata & reports)
+models/**/checkpoints/
+models/**/tensorboard/
+models/**/eval_logs/
+
 # OS / IDE
 .DS_Store
 Thumbs.db

@@ -42,7 +42,7 @@ export const CONTROLLER_OPTIONS: { id: ControllerId; label: string; short: strin
   },
 ];
 
-export type CameraMode = 'free' | 'top_down';
+export type CameraMode = 'third_person' | 'free' | 'top_down';
 
 export interface PlotState {
   plotId: string;

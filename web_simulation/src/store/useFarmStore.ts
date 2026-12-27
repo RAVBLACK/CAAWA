@@ -60,7 +60,7 @@ export const useFarmStore = create<FarmStore>((set, get) => ({
   isRunning: false,
   speedMs: 1400,
   controller: 'caawa_opt_balanced',
-  cameraMode: 'free',
+  cameraMode: 'third_person',
   cameraResetSignal: 0,
   showCompare: false,
   selectedPlotId: 'P01',
@@ -125,7 +125,8 @@ export const useFarmStore = create<FarmStore>((set, get) => ({
   },
 
   setCameraMode: (mode) => set({ cameraMode: mode }),
-  triggerCameraReset: () => set((s) => ({ cameraResetSignal: s.cameraResetSignal + 1, cameraMode: 'free' })),
+  triggerCameraReset: () =>
+    set((s) => ({ cameraResetSignal: s.cameraResetSignal + 1, cameraMode: 'third_person' })),
   toggleCompare: () => set((s) => ({ showCompare: !s.showCompare })),
   selectPlot: (plotId) => set({ selectedPlotId: plotId }),
 }));

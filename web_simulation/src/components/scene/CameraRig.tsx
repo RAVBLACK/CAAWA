@@ -35,14 +35,16 @@ export function CameraRig() {
   useEffect(() => {
     if (cameraMode === 'top_down') {
       transitionGoal.current = { pos: TOP_POS.clone(), target: FREE_TARGET.clone() };
-    } else {
+    } else if (cameraMode === 'free') {
       transitionGoal.current = { pos: FREE_POS.clone(), target: FREE_TARGET.clone() };
+    } else {
+      transitionGoal.current = null;
     }
   }, [cameraMode, cameraResetSignal]);
 
   useFrame((_, delta) => {
     const controls = controlsRef.current;
-    if (!controls) return;
+    if (!controls || cameraMode === 'third_person') return;
 
     // Smooth preset transition
     if (transitionGoal.current) {
@@ -77,6 +79,10 @@ export function CameraRig() {
       controls.update();
     }
   });
+
+  if (cameraMode === 'third_person') {
+    return null;
+  }
 
   return (
     <OrbitControls

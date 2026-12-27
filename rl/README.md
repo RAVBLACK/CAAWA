@@ -1,0 +1,42 @@
+# Deep Reinforcement Learning Irrigation Controller (PPO + RTX 4060 GPU)
+
+A genuine **PyTorch + CUDA + Gymnasium + Stable-Baselines3 PPO** neural-network controller integrated with the existing 20-plot `SimulationEngine` and `TemporalMoistureEstimator`.
+
+## Architecture
+- **Environment:** `rl/env.py` (`SmartIrrigationEnv`) — wraps the existing `SimulationEngine`, tracks observable moisture via `TemporalMoistureEstimator` (**no ground-truth leakage**), and randomizes weather, supply, crop stage, sensor noise, bias, dropouts, and forecast errors each episode.
+- **Observation (`224` floats in `[0, 1]`):** 11 features per plot (`est_moisture`, `uncertainty`, `crop`, `soil`, `stage`, `est_stress`, `pred_stress_2d`, `sensor_confidence`, `prev_irrigation`, `demand`, `request`) + 4 global features (`reservoir`, `recent_rain`, `forecast_rain`, `forecast_conf`).
+- **Action (`20` floats in `[0, 1]`):** Per-plot fulfillment fraction mapped safely to `[0, request_i]` and scaled if total exceeds available reservoir water.
+- **Policy:** `MlpPolicy` (`[256, 256]` actor & critic on **CUDA**), optionally warm-started via **Behavioral Cloning** (`rl/bc_pretrain.py`) from Balanced `CAAWA-Optimizer` demonstrations on **training seeds only** (`1000–1199`).
+- **Splits:** Train `1000–1199` | Validation `2000–2019` | Held-Out Test `3000–3049`.
+
+## Exact Windows PowerShell Commands
+
+```powershell
+cd D:\Agri\smart_irrigation
+
+# 1. Verify GPU / CUDA availability
+.\.venv\Scripts\python.exe -c "from rl.utils import print_gpu_diagnostics; print_gpu_diagnostics()"
+
+# 2. Train PPO on RTX 4060 GPU (with BC warm-start, checkpoints, TensorBoard)
+.\.venv\Scripts\python.exe -m rl.train_ppo --timesteps 60000 --bc-episodes 60 --bc-epochs 20 --device cuda
+
+# 3. Resume training from a checkpoint
+.\.venv\Scripts\python.exe -m rl.train_ppo --resume models/ppo_irrigation/ppo_irrigation_final.zip --timesteps 40000 --bc-episodes 0 --device cuda
+
+# 4. Monitor training in TensorBoard
+.\.venv\Scripts\python.exe -m tensorboard.main --logdir models/ppo_irrigation/tensorboard
+
+# 5. Evaluate trained PPO model against all baselines on HELD-OUT test seeds (3000-3049)
+.\.venv\Scripts\python.exe -m rl.evaluate_ppo --num-seeds 20 --device cuda
+
+# 6. Run standalone saved PPO model on a 30-day episode
+.\.venv\Scripts\python.exe -m rl.run_ppo_controller --days 30 --seed 3001
+```
+
+## CPU vs. GPU Note
+- **GPU (`cuda`):** Runs all PyTorch PPO actor/critic forward & backward passes, minibatch updates, and behavioral cloning.
+- **CPU:** Runs the lightweight Python `SimulationEngine` environment steps. Because each episode is 20 plots, GPU utilization will be modest and bursty during PPO update phases — this is expected and healthy for tabular RL.
+
+## Troubleshooting
+- **`CUDA is NOT available`:** Ensure PyTorch was installed with CUDA (`--index-url https://download.pytorch.org/whl/cu128`) and an NVIDIA driver is active (`nvidia-smi`).
+- **`pip.exe` blocked by Application Control:** Always invoke `.\.venv\Scripts\python.exe -m pip install ...`.

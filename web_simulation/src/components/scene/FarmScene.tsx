@@ -3,6 +3,7 @@ import { useFarmStore } from '../../store/useFarmStore';
 import { CameraRig } from './CameraRig';
 import { FarmPlot } from './FarmPlot';
 import { IrrigationCanals } from './IrrigationCanals';
+import { PlayerCharacter } from './PlayerCharacter';
 import { Reservoir } from './Reservoir';
 import { VoxelTerrain } from './VoxelTerrain';
 
@@ -42,6 +43,7 @@ export function FarmScene() {
 
       <CameraRig />
       <VoxelTerrain />
+      <PlayerCharacter />
       <Reservoir liters={metrics.reservoirLiters} capacity={metrics.reservoirCapacityLiters} />
       <IrrigationCanals plots={plots} />
 

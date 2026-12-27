@@ -2,11 +2,8 @@ import type { ControllerId, SimulationSnapshot } from '../types/simulation';
 import type { SimulationAdapter } from './simulationService';
 
 /**
- * Future FastAPI REST / WebSocket adapter connecting to the real Python
- * simulation engine (``simulation/engine.py`` + ``algorithms/caawa_optimizer.py``).
- *
- * NOT connected yet — included to preserve a clean swap-in boundary so no
- * React components need to change when the FastAPI backend is added.
+ * FastAPI REST adapter connecting to the real Python simulation engine
+ * (``api/server.py`` -> ``SimulationEngine`` + all 7 real controllers).
  */
 export class FastApiSimulationAdapter implements SimulationAdapter {
   readonly isMock = false;
@@ -33,6 +30,13 @@ export class FastApiSimulationAdapter implements SimulationAdapter {
 
   async stepDay(controller: ControllerId): Promise<SimulationSnapshot> {
     return this.request<SimulationSnapshot>('/api/simulation/step', {
+      method: 'POST',
+      body: JSON.stringify({ controller }),
+    });
+  }
+
+  async irrigate(controller: ControllerId): Promise<SimulationSnapshot> {
+    return this.request<SimulationSnapshot>('/api/simulation/irrigate', {
       method: 'POST',
       body: JSON.stringify({ controller }),
     });

@@ -1,50 +1,34 @@
-# Smart Irrigation 3D Digital Twin (Browser Prototype)
+# Task 14 — Minecraft-Style First-Person 3D Agricultural Research Simulation
 
-A Minecraft-inspired **React + Three.js** 3D voxel agricultural digital twin for the **Confidence-Aware Intelligent Water Allocation (CAAWA)** research project.
+A lightweight, presentation-friendly React + Three.js voxel farm connected to the real Python `SimulationEngine` and all **7 research controllers** via FastAPI.
 
-> **Data Mode Notice:** This prototype currently runs on a clearly labeled **local mock demonstration adapter** (`MockSimulationAdapter`) so the 3D scene and controls work immediately with zero backend setup. It does **not** claim to be connected to the Python research engine yet.
+## Architecture
+- **Backend (`api/server.py`):** Exposes `/api/health`, `/api/simulation/init`, `/api/simulation/irrigate`, `/api/simulation/step`, `/api/simulation/reset`, and `/api/simulation/allocate` wrapping `SimulationEngine` and the real controllers (`scheduled`, `greedy_sensor`, `caawa`, `caawa_optimizer`, `caawa_opt_balanced`, `ppo_v3`, `rc_mbwf`).
+- **Frontend (`web_simulation/`):** React + Vite + TypeScript + React Three Fiber + Drei + Zustand + Tailwind.
+- **No silent mock fallback:** By default the app connects to `http://127.0.0.1:8000`. If the Python server is offline, it shows an explicit banner with **Retry Backend** and **Use Mock Demo Mode**.
+- **Crop diversity note:** The 20 plots visually display **5 distinct crops** (`wheat`, `maize`, `rice`, `cotton`, `soybean`, 4 plots each) with 3 visible growth stages driven by backend `growthStage`. Underlying physics uses the existing `SimulationEngine` (wheat/maize) without modifying Tasks 1–13.
 
-## Features
-- **20 interactive voxel agricultural plots** (wheat & maize across sandy & loamy soils) around a central **animated water reservoir** and **irrigation canals**.
-- **Visual indicators:** Soil moisture (dry light brown → wet dark brown), crop stress (lush green → yellow → dry straw), growth stage height, low sensor-confidence pulsing warning beacons, animated water pulses traveling along active canals, and per-plot priority bars.
-- **Player controls:** `WASD` movement, mouse drag orbit, scroll zoom, click-to-select plots, `Free` / `Top-Down` / `Reset Cam` presets.
-- **Compact research HUD:** Simulation day, reservoir volume, consumed water, mean/max stress, Jain's fairness, stressed/irrigated counts, speed selector, playback controls, plot inspector with priority explanation & predicted stress before/after, and a **mock controller comparison drawer** (`Scheduled`, `Greedy`, `CAAWA`, `CAAWA-Optimizer`, `Balanced CAAWA-Optimizer`).
+## Quick Start (Windows PowerShell)
 
-## Quick Start
+### 1. Start Python Backend
+```powershell
+cd D:\Agri\smart_irrigation
+.\.venv\Scripts\python.exe -m uvicorn api.server:app --host 127.0.0.1 --port 8000
+```
 
+### 2. Start React Frontend (second terminal)
 ```powershell
 cd D:\Agri\smart_irrigation\web_simulation
-npm install
 npm run dev
 ```
+Open `http://localhost:5173`.
 
-Open **`http://localhost:5173`** in your browser.
-
-To build for production:
-
-```powershell
-npm run build
-npm run preview
-```
-
-## Connecting the Existing Python Research Engine (Future Phase)
-
-The integration layer is already separated cleanly:
-
-```text
-React 3D Frontend (src/services/simulationService.ts)
-        │
-        ├── MockSimulationAdapter      (active demo data)
-        └── FastApiSimulationAdapter   (src/services/fastApiAdapter.ts — ready to wire)
-                │  REST / WebSocket (JSON matching src/types/simulation.ts)
-                ▼
-        FastAPI Backend (future: api/server.py)
-                │
-                ▼
-        Existing Python Engine (simulation/engine.py, algorithms/caawa*.py)
-```
-
-To connect Python later:
-1. Create a FastAPI server exposing `/api/simulation/init`, `/step`, `/reset`, and `/allocate` returning the `SimulationSnapshot` JSON defined in `src/types/simulation.ts`.
-2. Swap `MockSimulationAdapter` with `FastApiSimulationAdapter` in `src/store/useFarmStore.ts`.
-3. Zero changes are required inside any 3D scene or UI component.
+## Controls & Demo Workflow
+- **First-Person Mode (default):** Click the farm to lock the mouse pointer (`ESC` releases mouse).
+  - `W A S D` — Move relative to camera view
+  - `Shift` — Sprint
+  - `Space` — Jump
+  - Crosshair appears while locked; switch freely between **First-Person**, **3rd Person**, and **Free** camera modes.
+- **Top Bar:** Project title, live/mock status badge, simulation day, reservoir water, and active controller.
+- **Controls:** **Start / Pause**, **Next Day**, **Run Irrigation**, **Reset**, **Controller Select**, and optional **Overview**.
+- **Plot Inspector:** Click any plot to view Plot ID, crop type, soil type, moisture, stress, growth stage, sensor confidence, and water allocated today.

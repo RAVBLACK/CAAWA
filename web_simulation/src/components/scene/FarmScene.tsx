@@ -2,6 +2,7 @@ import { Canvas } from '@react-three/fiber';
 import { useFarmStore } from '../../store/useFarmStore';
 import { CameraRig } from './CameraRig';
 import { FarmPlot } from './FarmPlot';
+import { FirstPersonPlayer } from './FirstPersonPlayer';
 import { IrrigationCanals } from './IrrigationCanals';
 import { PlayerCharacter } from './PlayerCharacter';
 import { Reservoir } from './Reservoir';
@@ -12,19 +13,23 @@ export function FarmScene() {
   const metrics = useFarmStore((s) => s.metrics);
   const selectedPlotId = useFarmStore((s) => s.selectedPlotId);
   const selectPlot = useFarmStore((s) => s.selectPlot);
+  const cameraMode = useFarmStore((s) => s.cameraMode);
+  const setPointerLocked = useFarmStore((s) => s.setPointerLocked);
 
   return (
     <Canvas
       shadows
-      camera={{ position: [24, 21, 30], fov: 46, near: 0.5, far: 180 }}
+      camera={{ position: [0, 1.75, 6.2], fov: 62, near: 0.25, far: 180 }}
       className="h-full w-full"
-      onPointerMissed={() => selectPlot(null)}
+      onPointerMissed={() => {
+        if (cameraMode !== 'first_person') selectPlot(null);
+      }}
     >
-      {/* Crisp daylight atmosphere */}
-      <color attach="background" args={['#93c5fd']} />
+      {/* Crisp daytime sky */}
+      <color attach="background" args={['#8cc8ff']} />
       <fog attach="fog" args={['#bae6fd', 48, 125]} />
 
-      {/* Lighting */}
+      {/* Natural daylight lighting */}
       <hemisphereLight args={['#e0f2fe', '#4d7c3f', 0.95]} />
       <directionalLight
         position={[26, 36, 22]}
@@ -41,9 +46,10 @@ export function FarmScene() {
         shadow-bias={-0.0004}
       />
 
-      <CameraRig />
+      <FirstPersonPlayer onLockChange={setPointerLocked} />
+      {cameraMode !== 'first_person' && <CameraRig />}
       <VoxelTerrain />
-      <PlayerCharacter />
+      {cameraMode === 'third_person' && <PlayerCharacter />}
       <Reservoir liters={metrics.reservoirLiters} capacity={metrics.reservoirCapacityLiters} />
       <IrrigationCanals plots={plots} />
 

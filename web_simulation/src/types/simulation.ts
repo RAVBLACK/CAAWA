@@ -1,4 +1,4 @@
-export type CropType = 'wheat' | 'maize';
+export type CropType = 'wheat' | 'maize' | 'rice' | 'cotton' | 'soybean';
 export type SoilType = 'sandy' | 'loamy';
 export type GrowthStage = 'initial' | 'development' | 'mid_season' | 'late_season';
 
@@ -7,7 +7,9 @@ export type ControllerId =
   | 'greedy_sensor'
   | 'caawa'
   | 'caawa_optimizer'
-  | 'caawa_opt_balanced';
+  | 'caawa_opt_balanced'
+  | 'ppo_v3'
+  | 'rc_mbwf';
 
 export const CONTROLLER_OPTIONS: { id: ControllerId; label: string; short: string; description: string }[] = [
   {
@@ -18,7 +20,7 @@ export const CONTROLLER_OPTIONS: { id: ControllerId; label: string; short: strin
   },
   {
     id: 'greedy_sensor',
-    label: 'Sensor Greedy',
+    label: 'Greedy Sensor',
     short: 'Greedy',
     description: 'Prioritizes plots with the largest immediate noisy sensor moisture deficit.',
   },
@@ -36,13 +38,25 @@ export const CONTROLLER_OPTIONS: { id: ControllerId; label: string; short: strin
   },
   {
     id: 'caawa_opt_balanced',
-    label: 'Balanced CAAWA-Optimizer',
+    label: 'Balanced Optimizer',
     short: 'Balanced',
     description: 'Marginal-benefit MPC with explicit fairness reserve balancing stress and equity.',
   },
+  {
+    id: 'ppo_v3',
+    label: 'PPO v3',
+    short: 'PPO v3',
+    description: 'Frozen GPU-trained Deep RL policy with fractional softmax water-filling.',
+  },
+  {
+    id: 'rc_mbwf',
+    label: 'RC-MBWF',
+    short: 'RC-MBWF',
+    description: 'Reliability-Calibrated Marginal Benefit Water-Filling with CVaR tail-risk & fairness floor.',
+  },
 ];
 
-export type CameraMode = 'third_person' | 'free' | 'top_down';
+export type CameraMode = 'first_person' | 'third_person' | 'free' | 'top_down';
 
 export interface PlotState {
   plotId: string;
@@ -53,6 +67,7 @@ export interface PlotState {
   worldZ: number;
   areaM2: number;
   crop: CropType;
+  physicsCrop?: string;
   soilType: SoilType;
   soilMoisture: number; // 0..100 %
   moistureCapacityMm: number;
@@ -86,8 +101,9 @@ export interface SimulationMetrics {
 }
 
 export interface SimulationSnapshot {
-  isMockData: true | false;
+  isMockData: boolean;
   controller: ControllerId;
+  displayCropNote?: string;
   metrics: SimulationMetrics;
   plots: PlotState[];
 }

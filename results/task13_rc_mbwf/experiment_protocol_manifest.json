@@ -1,0 +1,29 @@
+{
+  "primary_outcome": "mean_stress (pre-specified)",
+  "final_benchmark_seeds": [
+    12000,
+    12029
+  ],
+  "ood_benchmark_seeds": [
+    13000,
+    13019
+  ],
+  "ablation_dev_seeds": [
+    11000,
+    11014
+  ],
+  "ppo_v3_frozen_seeds_untouched": [
+    9000,
+    9049
+  ],
+  "controllers": [
+    "scheduled",
+    "greedy_sensor",
+    "caawa",
+    "caawa_optimizer",
+    "caawa_opt_balanced",
+    "ppo_v3",
+    "simple_risk_aware",
+    "rc_mbwf"
+  ]
+}

@@ -50,6 +50,21 @@ Full report: [`rl/PPO_V3_ROBUSTNESS_AND_ABLATION_REPORT.md`](PPO_V3_ROBUSTNESS_A
 .\.venv\Scripts\python.exe -m rl.run_ppo_v3_ablations
 ```
 
+## Task 13: Real-Data Integration & Standalone RC-MBWF
+Full report: [`rl/RC_MBWF_FINAL_RESEARCH_REPORT.md`](RC_MBWF_FINAL_RESEARCH_REPORT.md) | Literature audit: [`rl/RC_MBWF_LITERATURE_AND_NOVELTY_AUDIT.md`](RC_MBWF_LITERATURE_AND_NOVELTY_AUDIT.md) | Method spec: [`rl/RC_MBWF_METHOD.md`](RC_MBWF_METHOD.md).
+
+```powershell
+# Download & process authentic Berambadi (Zenodo 22115379) + Open-Meteo FAO-56 ET0
+.\.venv\Scripts\python.exe -m data_pipeline.fetch_datasets
+.\.venv\Scripts\python.exe -m data_pipeline.process_berambadi
+
+# Real-data validation (2023-2024 val & 2025 H1 temporal test)
+.\.venv\Scripts\python.exe -m rl.evaluate_real_data_berambadi
+
+# RC-MBWF final benchmark (seeds 12000-12029), OOD (13000-13019) & ablations (11000-11014)
+.\.venv\Scripts\python.exe -m rl.evaluate_rc_mbwf
+```
+
 ## CPU vs. GPU Note
 - **GPU (`cuda`):** Runs all PyTorch PPO actor/critic forward & backward passes, minibatch updates, and behavioral cloning.
 - **CPU:** Runs the lightweight Python `SimulationEngine` environment steps. Because each episode is 20 plots, GPU utilization will be modest and bursty during PPO update phases — this is expected and healthy for tabular RL.

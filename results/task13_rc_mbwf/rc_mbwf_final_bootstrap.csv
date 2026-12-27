@@ -1,0 +1,8 @@
+comparison,mean_diff,cluster_ci95_low,cluster_ci95_high,sig_better,win_pct
+rc_mbwf - scheduled,-0.07642,-0.10143,-0.05364,True,75.93
+rc_mbwf - greedy_sensor,-0.00282,-0.00419,-0.00137,True,22.96
+rc_mbwf - caawa,-0.00085,-0.00211,0.0005,False,17.04
+rc_mbwf - simple_risk_aware,0.00305,0.0025,0.00367,False,17.41
+rc_mbwf - ppo_v3,0.00959,0.00782,0.01136,False,6.67
+rc_mbwf - caawa_opt_balanced,0.01347,0.01133,0.01573,False,0.74
+rc_mbwf - caawa_optimizer,0.01774,0.0153,0.02023,False,1.48

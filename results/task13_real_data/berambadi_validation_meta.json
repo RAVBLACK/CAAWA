@@ -1,0 +1,5 @@
+{
+  "source": "Berambadi / Bechanahalli (Zenodo 22115379) + Open-Meteo FAO-56 ET0",
+  "capacity_proxy_pct_from_train": 37.795,
+  "note": "Artificial blackout_5d and drift modes are strictly separated from natural 'none' real observations."
+}

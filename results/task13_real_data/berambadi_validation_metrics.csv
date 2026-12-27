@@ -1,0 +1,7 @@
+split,inject_mode,n_eval_days,mae_pct_vwc,rmse_pct_vwc,crps_pct_vwc,coverage_80pct_interval,mean_reliability,rain_explained_events,unexplained_jump_flags,drift_flags
+val_2023_2024,none,727,2.8453,3.793,2.0651,0.6754,0.5974,1,1,449
+val_2023_2024,blackout_5d,727,3.2085,4.3221,2.4305,0.5997,0.5329,2,2,333
+val_2023_2024,drift,727,9.6158,10.1304,8.5569,0.0688,0.7735,1,1,305
+test_2025_h1,none,180,2.832,3.4403,1.9382,0.6222,0.4797,0,0,121
+test_2025_h1,blackout_5d,180,2.582,3.1992,1.7581,0.6778,0.5452,0,0,89
+test_2025_h1,drift,180,7.6665,8.8174,6.6642,0.2556,0.718,0,0,93

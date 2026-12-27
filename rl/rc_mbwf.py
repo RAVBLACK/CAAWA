@@ -112,9 +112,12 @@ class RCMBWFStrategy(AllocationStrategy):
     ) -> np.ndarray:
         cfg = self.config
         m = np.clip(particles_mm + added_mm, 0.0, cap_mm)
-        stresses = np.array(
-            [calculate_crop_stress(float(x), cap_mm, wp_mm, thresh) for x in m],
-            dtype=np.float64,
+        trigger = thresh * cap_mm
+        denom = max(1e-9, trigger - wp_mm)
+        stresses = np.where(
+            m >= trigger,
+            0.0,
+            np.where(m <= wp_mm, 1.0, np.clip((trigger - m) / denom, 0.0, 1.0)),
         )
         # Optional symmetric crop-response uncertainty multiplier
         if cfg.use_crop_uncertainty and stresses.size > 1:
@@ -258,48 +261,70 @@ class RCMBWFStrategy(AllocationStrategy):
                 remaining -= grant
 
         # Step 5: Incremental risk-adjusted marginal benefit water-filling
-        plot_by_id = {p.plot_id: p for p in plots}
+        # Exact lazy caching: only recompute marginal score for the plot just allocated!
+        sorted_plots = sorted(plots, key=lambda x: x.plot_id)
         pkt = max(5.0, float(self.config.packet_liters))
 
         def _get_particles(pid: str) -> np.ndarray:
             st = self._last_states[pid]
             if self.config.use_probabilistic:
                 return st.particles_mm
-            # Point-estimate ablation: collapse ensemble to posterior mean
             return np.full(1, st.mean_moisture_mm, dtype=np.float64)
 
-        while remaining > 1e-6:
-            best_pid: str | None = None
-            best_score = -1.0
-            best_dq = 0.0
-            for p in sorted(plots, key=lambda x: x.plot_id):
-                pid = p.plot_id
-                headroom = req_map[pid] - allocs[pid]
-                if headroom <= 1e-6:
-                    continue
-                dq = min(pkt, headroom, remaining)
-                stage_mult = _STAGE_SENSITIVITY.get(p.growth_stage, 1.0) if self.config.use_stage_sensitivity else 1.0
-                thresh = _CROP_STRESS_THRESH.get(p.crop_type.value, self.config.default_stress_threshold)
-                score = self._marginal_score(
-                    particles_mm=_get_particles(pid),
-                    alloc_l=allocs[pid],
-                    dq_l=dq,
-                    area_m2=max(1e-6, float(p.area_m2)),
-                    req_l=req_map[pid],
-                    cap_mm=max(1e-6, float(p.soil_moisture_capacity_mm)),
-                    wp_mm=float(p.wilting_point_mm),
-                    thresh=thresh,
-                    stage_mult=stage_mult,
-                )
-                if score > best_score + 1e-12:
-                    best_score = score
-                    best_pid = pid
-                    best_dq = dq
+        def _score_plot(p: Plot, dq: float) -> float:
+            pid = p.plot_id
+            stage_mult = _STAGE_SENSITIVITY.get(p.growth_stage, 1.0) if self.config.use_stage_sensitivity else 1.0
+            thresh = _CROP_STRESS_THRESH.get(p.crop_type.value, self.config.default_stress_threshold)
+            return self._marginal_score(
+                particles_mm=_get_particles(pid),
+                alloc_l=allocs[pid],
+                dq_l=dq,
+                area_m2=max(1e-6, float(p.area_m2)),
+                req_l=req_map[pid],
+                cap_mm=max(1e-6, float(p.soil_moisture_capacity_mm)),
+                wp_mm=float(p.wilting_point_mm),
+                thresh=thresh,
+                stage_mult=stage_mult,
+            )
 
-            if best_pid is None or best_dq <= 1e-9:
+        plot_by_id = {p.plot_id: p for p in sorted_plots}
+        cached_scores: dict[str, float] = {}
+        cached_dq: dict[str, float] = {}
+        for p in sorted_plots:
+            pid = p.plot_id
+            headroom = req_map[pid] - allocs[pid]
+            if headroom > 1e-6:
+                dq = min(pkt, headroom)
+                cached_scores[pid] = _score_plot(p, dq)
+                cached_dq[pid] = dq
+
+        while remaining > 1e-6 and cached_scores:
+            best_pid = max(
+                cached_scores.keys(),
+                key=lambda pid: (round(cached_scores[pid], 12), pid == ""),
+            )
+            # Deterministic tie-break: smallest plot_id among max scores
+            best_val = cached_scores[best_pid]
+            for pid in sorted(cached_scores.keys()):
+                if cached_scores[pid] >= best_val - 1e-12:
+                    best_pid = pid
+                    break
+
+            headroom = req_map[best_pid] - allocs[best_pid]
+            dq = min(pkt, headroom, remaining)
+            if dq <= 1e-9 or best_val <= 1e-12:
                 break
-            allocs[best_pid] += best_dq
-            remaining -= best_dq
+            allocs[best_pid] += dq
+            remaining -= dq
+
+            new_headroom = req_map[best_pid] - allocs[best_pid]
+            if new_headroom <= 1e-6:
+                cached_scores.pop(best_pid, None)
+                cached_dq.pop(best_pid, None)
+            else:
+                new_dq = min(pkt, new_headroom)
+                cached_scores[best_pid] = _score_plot(plot_by_id[best_pid], new_dq)
+                cached_dq[best_pid] = new_dq
 
         # Guarantee zero wasted water if headroom remains and all marginal scores tied at 0
         if remaining > 1e-6:

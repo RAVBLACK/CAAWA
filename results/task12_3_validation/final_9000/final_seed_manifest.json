@@ -1,0 +1,29 @@
+{
+  "seed_range": [
+    9000,
+    9049
+  ],
+  "num_seeds": 50,
+  "scenarios": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+  ],
+  "controllers": [
+    "scheduled",
+    "greedy_sensor",
+    "caawa",
+    "caawa_optimizer",
+    "caawa_opt_balanced",
+    "ppo_v1",
+    "ppo_v2",
+    "ppo_v3"
+  ],
+  "note": "Final untouched evaluation set; zero tuning performed on seeds 9000-9049."
+}

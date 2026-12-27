@@ -1,0 +1,6 @@
+comparison,mean_diff,cluster_ci95_low,cluster_ci95_high,sig_better,win_pct
+ppo_v3 - scheduled,-0.09525,-0.1245,-0.06792,True,97.0
+ppo_v3 - greedy_sensor,-0.00763,-0.01127,-0.00466,True,43.0
+ppo_v3 - caawa,-0.0076,-0.01131,-0.00444,True,43.0
+ppo_v3 - caawa_opt_balanced,0.00586,0.00339,0.00844,False,10.0
+ppo_v3 - caawa_optimizer,0.00783,0.0054,0.01036,False,6.0

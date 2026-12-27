@@ -120,3 +120,41 @@ def test_fractional_softmax_allocation_constraints_and_partial_splits() -> None:
             skew, plots, {k: 0.0 for k in reqs}, 800.0, action_mode="fractional_softmax"
         ).values()
     )
+
+
+def test_fractional_softmax_extreme_logits_and_conservation() -> None:
+    plots = _sample_plots(6)
+    reqs = {p.plot_id: 250.0 + i * 50.0 for i, p in enumerate(plots)}
+    total_req = sum(reqs.values())
+
+    extreme_logits = np.array([1000.0, -1000.0, float("nan"), float("inf"), float("-inf"), 0.0], dtype=np.float32)
+    for avail in (0.0, 100.0, 750.0, total_req, total_req + 500.0):
+        alloc = decode_action_to_allocations(
+            extreme_logits, plots, reqs, available_water_liters=avail, action_mode="fractional_softmax"
+        )
+        expected_total = min(avail, total_req)
+        assert math.isclose(sum(alloc.values()), expected_total, abs_tol=1e-4)
+        for pid, r in reqs.items():
+            assert math.isfinite(alloc[pid])
+            assert 0.0 <= alloc[pid] <= r + 1e-6
+
+
+def test_saved_models_load_and_no_expert_called_during_inference(monkeypatch) -> None:
+    from pathlib import Path
+    from algorithms import CAAWAOptimizerStrategy
+    from rl.ppo_controller import PPOAllocationController
+
+    v3_path = Path("models/ppo_irrigation_v3/best_model/best_model.zip")
+    if not v3_path.exists():
+        return
+
+    def _forbid_expert(*_args, **_kwargs):
+        raise AssertionError("PPOAllocationController must NEVER call CAAWAOptimizerStrategy!")
+
+    monkeypatch.setattr(CAAWAOptimizerStrategy, "allocate", _forbid_expert)
+    ctrl = PPOAllocationController(v3_path, device="cpu", action_mode="fractional_softmax")
+    plots = _sample_plots(20)
+    reqs = {p.plot_id: 400.0 for p in plots}
+    alloc = ctrl.allocate(plots, reqs, available_water_liters=3500.0)
+    assert math.isclose(sum(alloc.values()), 3500.0, abs_tol=1e-3)
+    assert all(0.0 <= alloc[p.plot_id] <= 400.0 + 1e-6 for p in plots)

@@ -33,6 +33,23 @@ cd D:\Agri\smart_irrigation
 .\.venv\Scripts\python.exe -m rl.run_ppo_controller --days 30 --seed 3001
 ```
 
+## Task 12.3 Validation, OOD Robustness & Ablation Study
+Full report: [`rl/PPO_V3_ROBUSTNESS_AND_ABLATION_REPORT.md`](PPO_V3_ROBUSTNESS_AND_ABLATION_REPORT.md) (preserves v1, v2, and v3 models untouched).
+
+```powershell
+# Phase 2: Statistical audit & 10,000-resample seed-cluster bootstrap
+.\.venv\Scripts\python.exe -m rl.audit_ppo_v3_stats
+
+# Phase 3: Final untouched test set (seeds 9000-9049, 450 paired episodes/controller)
+.\.venv\Scripts\python.exe -m rl.evaluate_final_9000
+
+# Phase 4: 5-family OOD robustness benchmark (seeds 7000-7019)
+.\.venv\Scripts\python.exe -m rl.evaluate_ood_robustness
+
+# Phase 5: 7-variant controlled ablation study on RTX 4060 GPU (dev seeds 3000-3014)
+.\.venv\Scripts\python.exe -m rl.run_ppo_v3_ablations
+```
+
 ## CPU vs. GPU Note
 - **GPU (`cuda`):** Runs all PyTorch PPO actor/critic forward & backward passes, minibatch updates, and behavioral cloning.
 - **CPU:** Runs the lightweight Python `SimulationEngine` environment steps. Because each episode is 20 plots, GPU utilization will be modest and bursty during PPO update phases — this is expected and healthy for tabular RL.

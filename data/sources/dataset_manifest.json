@@ -1,0 +1,226 @@
+{
+  "generated_at_utc": "2026-12-27T07:36:11.049105+00:00",
+  "datasets": [
+    {
+      "source_url": "https://zenodo.org/records/22115379",
+      "api_url": "https://zenodo.org/api/records/22115379",
+      "status": "downloaded",
+      "files_downloaded": [
+        {
+          "file": "2019_V1.csv",
+          "size_bytes": 1170335,
+          "sha256": "45a1473a67d24b076d6ba8bf22cbcd3f049fe62e5f6bb9cdffff91cf4e78eca9"
+        },
+        {
+          "file": "2017_V1.csv",
+          "size_bytes": 1839842,
+          "sha256": "f147567332007727d3e5b758278d68475f7314f9fa8ffd6b8b200d7c729c46e2"
+        },
+        {
+          "file": "2020_V1.csv",
+          "size_bytes": 414131,
+          "sha256": "d499c5fd6c1a0f21561d7e7ef9038af718a503e5ef23c5ae9f6ead710df6481f"
+        },
+        {
+          "file": "2022_V1.csv",
+          "size_bytes": 2417847,
+          "sha256": "298c83577f9f60ebcd444c5c28a29a330db084ee5d2001073612542186174112"
+        },
+        {
+          "file": "2023_V1.csv",
+          "size_bytes": 2483393,
+          "sha256": "b9227eb41a5bc9940a775dcaddb7ce6d9c3a8442106a1fbb36d93c5925f4dfec"
+        },
+        {
+          "file": "2016_V1.csv",
+          "size_bytes": 1885554,
+          "sha256": "17c5859c2b207b4b54d86e1e1e63640f83c89571e1909090031a71b19530ca29"
+        },
+        {
+          "file": "starter_code.py",
+          "size_bytes": 2188,
+          "sha256": "bc20264cce7b66baa59532f755b352ef97cfce6eb77fb8436a3c6fcedee12fc8"
+        },
+        {
+          "file": "repair_log.csv",
+          "size_bytes": 867,
+          "sha256": "345907412764c2d5da3da97878afd570da76a412feecbc555e94e6a6a1ec02f8"
+        },
+        {
+          "file": "Berambadi_station_location.kmz",
+          "size_bytes": 79954,
+          "sha256": "56dcee787cb8b08937ad13ff5c092b4e53affc03a926ec7323e7df3f15376e84"
+        },
+        {
+          "file": "README.md",
+          "size_bytes": 11555,
+          "sha256": "a01db7648e364b2eb8492146d9ed2ece92dd8969a1f562b5f2b24287db3da58c"
+        },
+        {
+          "file": "events_metadata.csv",
+          "size_bytes": 53802,
+          "sha256": "b77d38c499efa631aea272802b35c2c04002044fc6ad499e9cbe65d9ed9a3daf"
+        },
+        {
+          "file": "2021_V1.csv",
+          "size_bytes": 1887282,
+          "sha256": "d6c2ed5cf41649090df952ef9e0914295f6f616bcb830b2f22272c625aed2ada"
+        },
+        {
+          "file": "2025_V1.csv",
+          "size_bytes": 1286261,
+          "sha256": "63116ba243d18f373ca762fbf32ed2c3a1588faee157236313ac2d9ca6704b79"
+        },
+        {
+          "file": "2024_V1.csv",
+          "size_bytes": 2579928,
+          "sha256": "8a760cf8f93febd9c08b5d552e38e7e599f8294db1a2bbef98b1d35baa8c1146"
+        },
+        {
+          "file": "2018_V1.csv",
+          "size_bytes": 1688517,
+          "sha256": "943ce78f6ca15aff7f523e6f1fc3f8142b633947aa1f76161946360682e64d21"
+        }
+      ],
+      "files_skipped": [],
+      "title": "A Decade of High-Frequency Soil Hydrothermal Observations  in a Semi-Arid Monsoon Catchment (2016\u20132025)",
+      "version": "2026-08-26",
+      "doi": "10.5281/zenodo.22115379",
+      "license": "cc-by-4.0",
+      "publication_date": "2026-08-26",
+      "id": "dataset_a_berambadi",
+      "note": "Prompt-cited record 17142755 resolved to an unrelated EEG/synesthesia document; verified authentic record is Zenodo 22115379.",
+      "location": "Berambadi / Bechanahalli catchment, Mysore Plateau, Karnataka, India",
+      "intended_use": [
+        "soil moisture temporal prediction",
+        "empirical sensor reliability estimation",
+        "missing-data handling & anomaly analysis",
+        "multi-depth root-zone estimation",
+        "rainfall response analysis"
+      ],
+      "limitations": [
+        "No crop-specific irrigation action logs or grain yield measurements.",
+        "Yearly CSV files without temporal interpolation; sensor configs change over time."
+      ]
+    },
+    {
+      "id": "dataset_b_ecoirrigate",
+      "title": "EcoIrrigate: Multi-Sensor Soil Moisture Monitoring Dataset from Kolkata, India (Jan-Apr 2025)",
+      "source_url": "https://data.mendeley.com/ (search EcoIrrigate Kolkata; companion code github.com/spyder0010/EcoIrrigate)",
+      "license": "CC-BY-4.0",
+      "status": "documented_manual_download_required",
+      "note": "Prompt-cited DOI 10.5281/zenodo.18654453 resolved to an unrelated rat PBMC scRNA-seq dataset; authentic EcoIrrigate dataset is hosted on Mendeley Data.",
+      "location": "Two experimental farms, Kolkata, India (22.57N, 88.36E)",
+      "intended_use": [
+        "raw-to-calibrated capacitive sensor calibration",
+        "cross-site generalization validation",
+        "external sensor-reliability testing"
+      ],
+      "limitations": [
+        "110-day window (Jan-Apr 2025) may not cover monsoon extremes.",
+        "No multi-plot scarce-reservoir control trajectories."
+      ],
+      "files_downloaded": []
+    },
+    {
+      "id": "dataset_c_cimmyt_wheat",
+      "title": "Unbalanced panel data from wheat fields in India: Supplemental irrigation and food system sustainability",
+      "source_url": "https://hdl.handle.net/11529/10548945",
+      "location": "Multiple districts, India (CSISA / CIMMYT)",
+      "sampling_frequency": "Seasonal / field-trial panel",
+      "license": "CIMMYT Dataverse terms (verify before redistributing raw files)",
+      "status": "documented_manual_download_required",
+      "intended_use": [
+        "Check crop-benefit sensitivity assumptions against supplemental irrigation yield data."
+      ],
+      "limitations": [
+        "No continuous sensor readings or daily irrigation trajectories."
+      ]
+    },
+    {
+      "id": "dataset_d_nisar_bhoonidhi",
+      "title": "NISAR ISRO Level-4 100m Soil Moisture Product (Beta v1.0.0)",
+      "source_url": "https://bhoonidhi.nrsc.gov.in/",
+      "location": "India landmass",
+      "spatial_resolution": "100m (GeoTIFF, WGS84)",
+      "temporal_frequency": "Multiple passes per 12-day repeat cycle",
+      "variables": [
+        "volumetric_surface_soil_moisture (m3/m3)",
+        "RQF (Retrieval Quality Flag)"
+      ],
+      "license": "NRSC/ISRO Bhoonidhi portal terms (authenticated download required)",
+      "status": "documented_auth_portal_required",
+      "intended_use": [
+        "Independent surface soil moisture check (NOT root-zone ground truth)."
+      ],
+      "limitations": [
+        "Beta v1.0.0 APS product (S-band GCOV + SMAP L-band); requires login on Bhoonidhi.",
+        "Measures surface soil moisture only, not root-zone profile."
+      ]
+    },
+    {
+      "id": "dataset_e_open_meteo",
+      "title": "Open-Meteo Historical Weather Archive (Daily Precip, Temp, FAO-56 ET0)",
+      "source_url": "https://open-meteo.com/",
+      "status": "downloaded",
+      "series": [
+        {
+          "name": "berambadi",
+          "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=11.79&longitude=76.59&start_date=2016-01-01&end_date=2025-06-30&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,et0_fao_evapotranspiration&timezone=Asia%2FKolkata",
+          "latitude": 11.79,
+          "longitude": 76.59,
+          "date_range": [
+            "2016-01-01",
+            "2025-06-30"
+          ],
+          "variables": [
+            "temperature_2m_max",
+            "temperature_2m_min",
+            "precipitation_sum",
+            "et0_fao_evapotranspiration"
+          ],
+          "units": {
+            "temperature": "degC",
+            "precipitation_sum": "mm",
+            "et0_fao_evapotranspiration": "mm"
+          },
+          "license": "CC-BY-4.0 (Open-Meteo)",
+          "status": "downloaded",
+          "file": "data/raw/open_meteo/berambadi_2016-01-01_2025-06-30.json",
+          "records": 3469,
+          "sha256": "2792e85286a37379359b4ba582d2468417ecd516d9c1e9526d9c60d2df947c39"
+        },
+        {
+          "name": "kolkata",
+          "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.57&longitude=88.36&start_date=2025-01-01&end_date=2025-04-30&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,et0_fao_evapotranspiration&timezone=Asia%2FKolkata",
+          "latitude": 22.57,
+          "longitude": 88.36,
+          "date_range": [
+            "2025-01-01",
+            "2025-04-30"
+          ],
+          "variables": [
+            "temperature_2m_max",
+            "temperature_2m_min",
+            "precipitation_sum",
+            "et0_fao_evapotranspiration"
+          ],
+          "units": {
+            "temperature": "degC",
+            "precipitation_sum": "mm",
+            "et0_fao_evapotranspiration": "mm"
+          },
+          "license": "CC-BY-4.0 (Open-Meteo)",
+          "status": "downloaded",
+          "file": "data/raw/open_meteo/kolkata_2025-01-01_2025-04-30.json",
+          "records": 120,
+          "sha256": "9610e6e002c5b54224047ced904255f5b909390ee4c4474a1a2e67f582825ced"
+        }
+      ],
+      "limitations": [
+        "Reanalysis archive is reconstructed weather, NOT historical forecast-vintage data.",
+        "Used for ET0/rainfall response modeling; forecast errors remain explicitly modeled."
+      ]
+    }
+  ]
+}

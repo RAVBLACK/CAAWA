@@ -1,0 +1,20 @@
+{
+  "source": "Zenodo 22115379 (Berambadi / Bechanahalli, 2016-2025) + Open-Meteo FAO-56 ET0",
+  "total_15min_rows": 286062,
+  "total_daily_rows": 3138,
+  "date_min": "2016-01-01",
+  "date_max": "2025-06-30",
+  "splits": {
+    "train_2016_2022": 2229,
+    "val_2023_2024": 728,
+    "test_2025_h1": 181
+  },
+  "sm_5cm_valid_frac": 0.9232,
+  "sm_15cm_valid_frac": 0.449,
+  "sm_50cm_valid_frac": 0.9761,
+  "sm_rootzone_mean_pct": 20.645,
+  "sm_rootzone_std_pct": 7.029,
+  "precip_total_mm_recorded": 8180.4,
+  "om_et0_mean_mm_day": 4.304,
+  "note": "No interpolation applied; original NaN gaps preserved."
+}

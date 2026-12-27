@@ -22,6 +22,9 @@ models/**/checkpoints/
 models/**/tensorboard/
 models/**/eval_logs/
 
+# Raw external agricultural datasets (keep manifests, checksums, and scripts)
+data/raw/
+
 # OS / IDE
 .DS_Store
 Thumbs.db

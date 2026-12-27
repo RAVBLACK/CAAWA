@@ -3,9 +3,9 @@ import { FastApiSimulationAdapter } from '../services/fastApiAdapter';
 import { MockSimulationAdapter } from '../services/mockAdapter';
 import type {
   CameraMode,
-  ControllerComparisonRow,
   ControllerId,
   PlotState,
+  ScenarioId,
   SimulationMetrics,
 } from '../types/simulation';
 
@@ -21,29 +21,24 @@ interface FarmStore {
   isRunning: boolean;
   speedMs: number;
   controller: ControllerId;
+  scenario: ScenarioId;
   cameraMode: CameraMode;
   cameraResetSignal: number;
   pointerLocked: boolean;
-  showCompare: boolean;
-  showOverview: boolean;
   selectedPlotId: string | null;
   metrics: SimulationMetrics;
   plots: PlotState[];
-  comparisonRows: ControllerComparisonRow[];
 
   init: () => Promise<void>;
   switchDataSource: (useBackend: boolean) => Promise<void>;
+  setScenario: (scenario: ScenarioId) => Promise<void>;
   stepDay: () => Promise<void>;
-  runIrrigation: () => Promise<void>;
+  toggleTraditionalVsRcMbwf: () => Promise<void>;
   reset: () => Promise<void>;
   setRunning: (running: boolean) => void;
-  setSpeedMs: (ms: number) => void;
   setController: (controller: ControllerId) => Promise<void>;
   setCameraMode: (mode: CameraMode) => void;
   setPointerLocked: (locked: boolean) => void;
-  triggerCameraReset: () => void;
-  toggleCompare: () => void;
-  toggleOverview: () => void;
   selectPlot: (plotId: string | null) => void;
 }
 
@@ -61,6 +56,7 @@ const emptyMetrics: SimulationMetrics = {
   irrigatedPlotCount: 0,
   rainfallMm: 0,
   temperatureC: 28,
+  weatherCondition: 'sunny',
 };
 
 export const useFarmStore = create<FarmStore>((set, get) => ({
@@ -70,39 +66,35 @@ export const useFarmStore = create<FarmStore>((set, get) => ({
   isLoading: true,
   error: null,
   isRunning: false,
-  speedMs: 1600,
-  controller: 'rc_mbwf',
+  speedMs: 1800,
+  controller: 'scheduled',
+  scenario: 'drought',
   cameraMode: 'first_person',
   cameraResetSignal: 0,
   pointerLocked: false,
-  showCompare: false,
-  showOverview: false,
-  selectedPlotId: 'P01',
+  selectedPlotId: null, // Clear farm view on load!
   metrics: emptyMetrics,
   plots: [],
-  comparisonRows: [],
 
   init: async () => {
-    const { useBackend, controller } = get();
+    const { useBackend, controller, scenario } = get();
     set({ isLoading: true, error: null, backendOffline: false });
     if (useBackend) {
       try {
-        const snap = await liveAdapter.initialize(controller, 42);
+        const snap = await liveAdapter.initialize(controller, 42, scenario);
         set({
           isMockData: false,
           backendOffline: false,
           metrics: snap.metrics,
           plots: snap.plots,
-          comparisonRows: [],
           isLoading: false,
         });
-      } catch (err) {
-        // NEVER silently fall back to mock data!
+      } catch {
         set({
           backendOffline: true,
           isMockData: false,
           plots: [],
-          error: `Python backend unavailable at http://127.0.0.1:8000 (${String(err)}). Start api.server or explicitly switch to Demo Mode.`,
+          error: 'Python backend offline at http://127.0.0.1:8000',
           isLoading: false,
         });
       }
@@ -115,7 +107,6 @@ export const useFarmStore = create<FarmStore>((set, get) => ({
       backendOffline: false,
       metrics: snap.metrics,
       plots: snap.plots,
-      comparisonRows: mockAdapter.getComparisonSnapshot(),
       isLoading: false,
     });
   },
@@ -123,6 +114,11 @@ export const useFarmStore = create<FarmStore>((set, get) => ({
   switchDataSource: async (useBackend) => {
     set({ useBackend, isRunning: false });
     await get().init();
+  },
+
+  setScenario: async (scenario) => {
+    set({ scenario, isRunning: false, selectedPlotId: null });
+    await get().reset();
   },
 
   stepDay: async () => {
@@ -137,75 +133,58 @@ export const useFarmStore = create<FarmStore>((set, get) => ({
         error: null,
         metrics: snap.metrics,
         plots: snap.plots,
-        comparisonRows: useBackend ? [] : mockAdapter.getComparisonSnapshot(),
       });
-    } catch (err) {
-      set({ error: String(err), isRunning: false, backendOffline: useBackend });
+    } catch {
+      set({ isRunning: false, backendOffline: useBackend, error: 'Connection lost to Python backend.' });
     }
   },
 
-  runIrrigation: async () => {
-    const { useBackend, controller } = get();
-    try {
-      const snap = useBackend
-        ? await liveAdapter.irrigate(controller)
-        : await mockAdapter.recomputeForController(controller);
-      set({
-        isMockData: snap.isMockData,
-        backendOffline: false,
-        error: null,
-        metrics: snap.metrics,
-        plots: snap.plots,
-      });
-    } catch (err) {
-      set({ error: String(err), backendOffline: useBackend });
+  toggleTraditionalVsRcMbwf: async () => {
+    const next: ControllerId = get().controller === 'rc_mbwf' ? 'scheduled' : 'rc_mbwf';
+    set({ controller: next, isRunning: false });
+    const { useBackend, scenario } = get();
+    if (useBackend) {
+      const snap = await liveAdapter.reset(next, 42, scenario);
+      set({ metrics: snap.metrics, plots: snap.plots, error: null });
+    } else {
+      const snap = await mockAdapter.reset(next, 42);
+      set({ metrics: snap.metrics, plots: snap.plots });
     }
   },
 
   reset: async () => {
-    const { useBackend, controller } = get();
+    const { useBackend, controller, scenario } = get();
     try {
-      set({ isRunning: false, error: null });
+      set({ isRunning: false, error: null, selectedPlotId: null });
       const snap = useBackend
-        ? await liveAdapter.reset(controller, 42)
+        ? await liveAdapter.reset(controller, 42, scenario)
         : await mockAdapter.reset(controller, 42);
       set({
         isMockData: snap.isMockData,
         backendOffline: false,
         metrics: snap.metrics,
         plots: snap.plots,
-        comparisonRows: useBackend ? [] : mockAdapter.getComparisonSnapshot(),
       });
-    } catch (err) {
-      set({ error: String(err), backendOffline: useBackend });
+    } catch {
+      set({ backendOffline: useBackend, error: 'Python backend offline.' });
     }
   },
 
   setRunning: (running) => set({ isRunning: running }),
-  setSpeedMs: (ms) => set({ speedMs: ms }),
 
   setController: async (controller) => {
     set({ controller });
-    const { useBackend } = get();
-    try {
-      const snap = useBackend
-        ? await liveAdapter.recomputeForController(controller)
-        : await mockAdapter.recomputeForController(controller);
-      set({
-        metrics: snap.metrics,
-        plots: snap.plots,
-        comparisonRows: useBackend ? [] : mockAdapter.getComparisonSnapshot(),
-      });
-    } catch (err) {
-      set({ error: String(err), backendOffline: useBackend });
+    const { useBackend, scenario } = get();
+    if (useBackend) {
+      const snap = await liveAdapter.reset(controller, 42, scenario);
+      set({ metrics: snap.metrics, plots: snap.plots });
+    } else {
+      const snap = await mockAdapter.recomputeForController(controller);
+      set({ metrics: snap.metrics, plots: snap.plots });
     }
   },
 
   setCameraMode: (mode) => set({ cameraMode: mode }),
   setPointerLocked: (locked) => set({ pointerLocked: locked }),
-  triggerCameraReset: () =>
-    set((s) => ({ cameraResetSignal: s.cameraResetSignal + 1, cameraMode: 'first_person' })),
-  toggleCompare: () => set((s) => ({ showCompare: !s.showCompare })),
-  toggleOverview: () => set((s) => ({ showOverview: !s.showOverview })),
   selectPlot: (plotId) => set({ selectedPlotId: plotId }),
 }));

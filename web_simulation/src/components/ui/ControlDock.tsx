@@ -1,30 +1,30 @@
-import { Droplets, Eye, Pause, Play, RotateCcw, StepForward, Info } from 'lucide-react';
-import { CONTROLLER_OPTIONS, type ControllerId } from '../../types/simulation';
+import { Pause, Play, RotateCcw, StepForward, ArrowLeftRight } from 'lucide-react';
+import { SCENARIO_OPTIONS, type ScenarioId } from '../../types/simulation';
 import { useFarmStore } from '../../store/useFarmStore';
 
 export function ControlDock() {
   const isRunning = useFarmStore((s) => s.isRunning);
   const controller = useFarmStore((s) => s.controller);
+  const scenario = useFarmStore((s) => s.scenario);
   const cameraMode = useFarmStore((s) => s.cameraMode);
-  const showOverview = useFarmStore((s) => s.showOverview);
   const setRunning = useFarmStore((s) => s.setRunning);
   const stepDay = useFarmStore((s) => s.stepDay);
-  const runIrrigation = useFarmStore((s) => s.runIrrigation);
   const reset = useFarmStore((s) => s.reset);
-  const setController = useFarmStore((s) => s.setController);
+  const setScenario = useFarmStore((s) => s.setScenario);
+  const toggleTraditionalVsRcMbwf = useFarmStore((s) => s.toggleTraditionalVsRcMbwf);
   const setCameraMode = useFarmStore((s) => s.setCameraMode);
-  const toggleOverview = useFarmStore((s) => s.toggleOverview);
+
+  const isRc = controller === 'rc_mbwf';
 
   return (
-    <div className="pointer-events-none fixed bottom-4 left-4 right-4 z-20 flex flex-wrap items-end justify-between gap-2">
-      {/* Essential 5 research controls */}
-      <div className="hud-panel pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl p-2">
+    <div className="pointer-events-none fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 flex-wrap items-center gap-2">
+      <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-slate-950/60 px-3 py-1.5 backdrop-blur-md">
         <button
           onClick={() => setRunning(!isRunning)}
-          className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+          className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${
             isRunning
-              ? 'border border-amber-400/30 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30'
-              : 'border border-emerald-400/30 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30'
+              ? 'bg-amber-500/25 text-amber-100 hover:bg-amber-500/35'
+              : 'bg-emerald-500/25 text-emerald-100 hover:bg-emerald-500/35'
           }`}
         >
           {isRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -34,38 +34,33 @@ export function ControlDock() {
         <button
           onClick={() => void stepDay()}
           disabled={isRunning}
-          className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 disabled:opacity-40"
+          className="flex items-center gap-1 rounded-full px-2.5 py-1 text-xs text-slate-100 hover:bg-white/10 disabled:opacity-40"
+          title="Advance 1 day"
         >
           <StepForward className="h-3.5 w-3.5" />
-          Next Day
+          Next
         </button>
 
         <button
-          onClick={() => void runIrrigation()}
-          className="flex items-center gap-1 rounded-lg border border-sky-400/40 bg-sky-500/20 px-2.5 py-1.5 text-xs font-semibold text-sky-100 hover:bg-sky-500/30"
+          onClick={() => void toggleTraditionalVsRcMbwf()}
+          className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${
+            isRc
+              ? 'bg-sky-500/30 text-sky-100 hover:bg-sky-500/40'
+              : 'bg-amber-500/25 text-amber-100 hover:bg-amber-500/35'
+          }`}
+          title="Reset same weather & switch between Traditional and RC-MBWF"
         >
-          <Droplets className="h-3.5 w-3.5" />
-          Run Irrigation
+          <ArrowLeftRight className="h-3.5 w-3.5" />
+          {isRc ? 'Switch to Traditional' : 'Switch to RC-MBWF'}
         </button>
-
-        <button
-          onClick={() => void reset()}
-          className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
-          title="Reset simulation"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-          Reset
-        </button>
-
-        <div className="mx-1 h-5 w-px bg-slate-700" />
 
         <select
-          value={controller}
-          onChange={(e) => void setController(e.target.value as ControllerId)}
-          className="rounded-lg border border-sky-500/40 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-sky-100 outline-none focus:border-sky-400"
-          aria-label="Controller selection"
+          value={scenario}
+          onChange={(e) => void setScenario(e.target.value as ScenarioId)}
+          className="rounded-full border border-white/15 bg-slate-900/90 px-2.5 py-1 text-xs text-slate-100 outline-none"
+          aria-label="Weather scenario"
         >
-          {CONTROLLER_OPTIONS.map((opt) => (
+          {SCENARIO_OPTIONS.map((opt) => (
             <option key={opt.id} value={opt.id}>
               {opt.label}
             </option>
@@ -73,50 +68,19 @@ export function ControlDock() {
         </select>
 
         <button
-          onClick={toggleOverview}
-          className={`flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-            showOverview
-              ? 'border-sky-400/50 bg-sky-500/20 text-sky-200'
-              : 'border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700'
-          }`}
+          onClick={() => void reset()}
+          className="flex items-center gap-1 rounded-full p-1.5 text-slate-200 hover:bg-white/10"
+          title="Reset farm"
+          aria-label="Reset farm"
         >
-          <Info className="h-3.5 w-3.5" />
-          Overview
+          <RotateCcw className="h-3.5 w-3.5" />
         </button>
-      </div>
 
-      {/* Camera switcher */}
-      <div className="hud-panel pointer-events-auto flex items-center gap-1.5 rounded-xl p-2">
         <button
-          onClick={() => setCameraMode('first_person')}
-          className={`flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
-            cameraMode === 'first_person'
-              ? 'border-sky-400/50 bg-sky-500/20 text-sky-200'
-              : 'border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-700'
-          }`}
+          onClick={() => setCameraMode(cameraMode === 'first_person' ? 'free' : 'first_person')}
+          className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] text-slate-200 hover:bg-white/10"
         >
-          <Eye className="h-3.5 w-3.5" />
-          First-Person
-        </button>
-        <button
-          onClick={() => setCameraMode('third_person')}
-          className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
-            cameraMode === 'third_person'
-              ? 'border-sky-400/40 bg-sky-500/20 text-sky-200'
-              : 'border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-700'
-          }`}
-        >
-          3rd Person
-        </button>
-        <button
-          onClick={() => setCameraMode('free')}
-          className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
-            cameraMode === 'free'
-              ? 'border-sky-400/40 bg-sky-500/20 text-sky-200'
-              : 'border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-700'
-          }`}
-        >
-          Free
+          {cameraMode === 'first_person' ? 'Orbit' : 'Walk'}
         </button>
       </div>
     </div>

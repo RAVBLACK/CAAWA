@@ -1,34 +1,35 @@
-# Task 14 — Minecraft-Style First-Person 3D Agricultural Research Simulation
+# Task 15 — Natural First-Person 3D Agricultural Demonstration
 
-A lightweight, presentation-friendly React + Three.js voxel farm connected to the real Python `SimulationEngine` and all **7 research controllers** via FastAPI.
+A clean, Minecraft-inspired first-person agricultural research farm connected to the real Python `SimulationEngine`. Almost the entire screen is the farm itself, built for faculty presentations comparing **Traditional Scheduled Irrigation** vs. **RC-MBWF** under identical weather.
 
-## Architecture
-- **Backend (`api/server.py`):** Exposes `/api/health`, `/api/simulation/init`, `/api/simulation/irrigate`, `/api/simulation/step`, `/api/simulation/reset`, and `/api/simulation/allocate` wrapping `SimulationEngine` and the real controllers (`scheduled`, `greedy_sensor`, `caawa`, `caawa_optimizer`, `caawa_opt_balanced`, `ppo_v3`, `rc_mbwf`).
-- **Frontend (`web_simulation/`):** React + Vite + TypeScript + React Three Fiber + Drei + Zustand + Tailwind.
-- **No silent mock fallback:** By default the app connects to `http://127.0.0.1:8000`. If the Python server is offline, it shows an explicit banner with **Retry Backend** and **Use Mock Demo Mode**.
-- **Crop diversity note:** The 20 plots visually display **5 distinct crops** (`wheat`, `maize`, `rice`, `cotton`, `soybean`, 4 plots each) with 3 visible growth stages driven by backend `growthStage`. Underlying physics uses the existing `SimulationEngine` (wheat/maize) without modifying Tasks 1–13.
+## What You See
+- **20 connected farmland fields** separated by low earthen bunds (no floating plot labels or neon borders).
+- **5 distinct crops planted in rows** across 3 visible growth stages driven by backend `growthStage`:
+  **Wheat**, **Maize**, **Rice**, **Cotton**, and **Soybean**.
+- **Dynamic weather** driven by real backend simulation weather: **Sunny**, **Cloudy**, **Rain** (animated rainfall + darkened soil), and **Drought** (warm dry lighting + yellowing/wilted crops).
+- **Minimal UI:**
+  - Top-left pill: Weather · Day · Mode (`Traditional` or `RC-MBWF`).
+  - Bottom bar: **Start / Pause**, **Next**, **Switch to RC-MBWF / Traditional** (resets identical weather & starting moisture for fair comparison), **Weather Scenario** (`Drought`, `Normal Weather`, `Rainy Period`, `Mixed Demand`), **Reset**, and **Walk / Orbit**.
+  - Clicking any field shows a small temporary card: **Crop**, **Moisture** (`Well watered / Moist / Drying / Dry`), **Health** (`Healthy / Growing well / Needs water / Stressed`), and **Water today**. Click elsewhere to close.
 
-## Quick Start (Windows PowerShell)
+## Run in Windows PowerShell
 
-### 1. Start Python Backend
+**Terminal 1 — Python Backend:**
 ```powershell
 cd D:\Agri\smart_irrigation
 .\.venv\Scripts\python.exe -m uvicorn api.server:app --host 127.0.0.1 --port 8000
 ```
 
-### 2. Start React Frontend (second terminal)
+**Terminal 2 — React Frontend:**
 ```powershell
 cd D:\Agri\smart_irrigation\web_simulation
 npm run dev
 ```
-Open `http://localhost:5173`.
+Open `http://localhost:5173`. Click the field to enter First-Person mode (`WASD` move · `Shift` sprint · `Space` jump · `ESC` free mouse).
 
-## Controls & Demo Workflow
-- **First-Person Mode (default):** Click the farm to lock the mouse pointer (`ESC` releases mouse).
-  - `W A S D` — Move relative to camera view
-  - `Shift` — Sprint
-  - `Space` — Jump
-  - Crosshair appears while locked; switch freely between **First-Person**, **3rd Person**, and **Free** camera modes.
-- **Top Bar:** Project title, live/mock status badge, simulation day, reservoir water, and active controller.
-- **Controls:** **Start / Pause**, **Next Day**, **Run Irrigation**, **Reset**, **Controller Select**, and optional **Overview**.
-- **Plot Inspector:** Click any plot to view Plot ID, crop type, soil type, moisture, stress, growth stage, sensor confidence, and water allocated today.
+## Quick Presentation Flow
+1. Choose **Drought** scenario.
+2. Start with **Traditional** and click **Start** (or **Next**) for 5–10 days.
+3. Click fields to see plain-language moisture & plant health.
+4. Click **Switch to RC-MBWF** (resets identical initial state & weather sequence).
+5. Run the same number of days and compare field conditions visually.
